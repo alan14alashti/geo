@@ -28,8 +28,8 @@ JOIN intersect ON INTERSECTS(layer.geom, intersect.geom)
 | `config.js` | `origin`, `mapId`, `userId`, `accessToken` |
 | `geobox-gl.js` / `geobox-gl.css` | Geobox GL SDK build |
 
-Course deck: `../HTML-CSS-JS-Geobox-Inquiry.pptx`  
-Speaker hints: `../SPEAKER-HINTS-WEB-GEOBOX.md`
+Course deck (English): `../NISOC-HTML-CSS-JS-EN.pptx`  
+Descriptions are on each slide for reading in class (no separate speaker-hint files).
 
 ## Configure
 

@@ -43,8 +43,9 @@ npx serve .
 
 `config.js` را برای توکن/`mapId` تنظیم کنید.
 
-## ارائه
+## Course decks (English)
 
-- `../NISOC-Nearest-Assets.pptx` (فارسی)  
-- `../NISOC-Nearest-Assets-EN.pptx` (English)  
-- `../SPEAKER-HINTS-NISOC-NEAREST.md`
+- `../NISOC-HTML-CSS-JS-EN.pptx` — HTML / CSS / JS + Geobox mini-apps  
+- `../NISOC-SQL-PostgreSQL-EN.pptx` — SQL / PostgreSQL / PostGIS  
+
+Descriptions are on each slide for reading in class (no separate speaker-hint files).

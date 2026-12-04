@@ -29,12 +29,11 @@ npx serve .
 
 توکن و `mapId` را در `config.js` تنظیم کنید.
 
-## ارائه
+## Course decks (English)
 
-| فایل | توضیح |
+| File | Topic |
 | --- | --- |
-| `../NISOC-Asset-Inquiry.pptx` | فارسی — اسلاید اول: ارائه برای NISOC |
-| `../NISOC-Asset-Inquiry-EN.pptx` | English — title: Prepared for NISOC |
-| `../SPEAKER-HINTS-NISOC.md` | راهنمای ارائه |
+| `../NISOC-HTML-CSS-JS-EN.pptx` | HTML / CSS / JS + Geobox mini-apps |
+| `../NISOC-SQL-PostgreSQL-EN.pptx` | SQL / PostgreSQL / PostGIS |
 
-تم اسلایدها: سرمه‌ای نفتی + طلایی NISOC
+Descriptions are written on each slide for reading in class (no separate speaker-hint files).

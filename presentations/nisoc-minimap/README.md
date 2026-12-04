@@ -33,7 +33,8 @@ npx serve .
 
 | File | Topic |
 | --- | --- |
-| `../NISOC-HTML-CSS-JS-EN.pptx` | HTML / CSS / JS + Geobox mini-apps |
+| `../NISOC-Course-Overview-EN.pptx` | Goals, path, and outcomes |
 | `../NISOC-SQL-PostgreSQL-EN.pptx` | SQL / PostgreSQL / PostGIS |
+| `../NISOC-HTML-CSS-JS-EN.pptx` | HTML / CSS / JS + Geobox mini-apps |
 
 Descriptions are written on each slide for reading in class (no separate speaker-hint files).

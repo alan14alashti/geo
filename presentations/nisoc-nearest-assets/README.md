@@ -45,7 +45,8 @@ npx serve .
 
 ## Course decks (English)
 
-- `../NISOC-HTML-CSS-JS-EN.pptx` — HTML / CSS / JS + Geobox mini-apps  
+- `../NISOC-Course-Overview-EN.pptx` — goals, path, and outcomes  
 - `../NISOC-SQL-PostgreSQL-EN.pptx` — SQL / PostgreSQL / PostGIS  
+- `../NISOC-HTML-CSS-JS-EN.pptx` — HTML / CSS / JS + Geobox mini-apps  
 
 Descriptions are on each slide for reading in class (no separate speaker-hint files).

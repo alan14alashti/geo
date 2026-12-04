@@ -289,8 +289,8 @@ class ThemeDeck:
         p3.space_before = Pt(14)
         run(
             p3,
-            "از راه‌اندازی Docker تا استعلام مکانی دارایی‌های نفت و گاز" if self.fa
-            else "From Docker setup to spatial inquiry of oil & gas assets",
+            "از مبانی SQL تا استعلام مکانی دارایی‌های نفت و گاز" if self.fa
+            else "From SQL fundamentals to spatial inquiry of oil & gas assets",
             size=16,
             color=RGBColor(0xB5, 0xC5, 0xD4),
             font=self.font,
@@ -300,8 +300,8 @@ class ThemeDeck:
         self._align(p)
         run(
             p,
-            "Docker  →  SQL  →  PostGIS  →  Inquiry" if not self.fa
-            else "Docker  →  SQL  →  PostGIS  →  استعلام مکانی",
+            "SQL  →  PostGIS  →  Inquiry" if not self.fa
+            else "SQL  →  PostGIS  →  استعلام مکانی",
             size=14,
             color=GOLD_SOFT,
             font=self.font,
@@ -361,20 +361,18 @@ class ThemeDeck:
         )
         if self.fa:
             items = [
-                (1, "راه‌اندازی Docker", "PostgreSQL + PostGIS یکسان برای همه"),
-                (2, "جعبه ابزار SQL", "خواندن، نوشتن، JOIN، تجمیع"),
-                (3, "PostGIS", "فاصله، نزدیکی، داخل محدوده"),
-                (4, "استعلام Geobox", "executeQuery و SQL استعلام"),
+                (1, "جعبه ابزار SQL", "خواندن، نوشتن، JOIN، تجمیع"),
+                (2, "PostGIS", "فاصله، نزدیکی، داخل محدوده"),
+                (3, "استعلام Geobox", "executeQuery و SQL استعلام"),
             ]
-            pos = [(6.8, 1.5), (0.7, 1.5), (6.8, 4.15), (0.7, 4.15)]
+            pos = [(6.8, 1.5), (0.7, 1.5), (3.75, 4.15)]
         else:
             items = [
-                (1, "Docker setup", "Same Postgres + PostGIS for everyone"),
-                (2, "SQL toolkit", "Read, write, join, aggregate"),
-                (3, "PostGIS", "Distance, nearby, containment"),
-                (4, "Geobox Inquiry", "executeQuery + Inquiry SQL"),
+                (1, "SQL toolkit", "Read, write, join, aggregate"),
+                (2, "PostGIS", "Distance, nearby, containment"),
+                (3, "Geobox Inquiry", "executeQuery + Inquiry SQL"),
             ]
-            pos = [(0.7, 1.5), (6.8, 1.5), (0.7, 4.15), (6.8, 4.15)]
+            pos = [(0.7, 1.5), (6.8, 1.5), (3.75, 4.15)]
         for (n, t, b), (x, y) in zip(items, pos):
             self.card(s, x, y, 5.8, 2.3, t, b, number=n)
         self._pending.append((s, page))
@@ -397,7 +395,6 @@ class ThemeDeck:
         run(p1, "جمع‌بندی" if self.fa else "Takeaways", size=34, bold=True, color=WHITE, font=self.title_font)
         lines_fa = [
             "",
-            "Docker محیط یکسان Postgres + PostGIS می‌سازد",
             "SQL: فیلتر، نوشتن، JOIN و تجمیع با جملات واضح",
             "PostGIS به سوالات کجا / نزدیک / داخل پاسخ می‌دهد",
             "استعلام = JOIN با INTERSECTS از طریق executeQuery",
@@ -406,7 +403,6 @@ class ThemeDeck:
         ]
         lines_en = [
             "",
-            "Docker gives a repeatable Postgres + PostGIS lab",
             "SQL: filter, write, join, aggregate with clear statements",
             "PostGIS answers where / near / inside questions",
             "Inquiry = INTERSECTS join via executeQuery — keep layer.geom",
@@ -432,31 +428,7 @@ class ThemeDeck:
 
 
 def content_en(d: ThemeDeck):
-    d.section("01", "Docker setup", "Get the NISOC lab database running")
-    d.slide("Why Docker for NISOC training?", [
-        "Same Postgres + PostGIS version for every engineer",
-        "No local install conflicts across machines",
-        "Reset the lab with one command after each practice",
-    ], kicker="Environment", size=20)
-    d.slide("Start the database", [
-        "Image: postgis/postgis:15-3.3",
-        "DB geodb · user geouser · password geopass · port 5432",
-    ], kicker="docker compose", code="""docker compose up -d
-docker compose ps
-
-# Connection
-# host: localhost  port: 5432
-# database: geodb  user: geouser  password: geopass""", code_top=3.35, size=17, code_size=14)
-    d.slide("Connect with psql", [
-        "Open a shell inside the container and verify PostGIS",
-    ], kicker="Check", code="""docker exec -it geo-postgres psql -U geouser -d geodb
-
-SELECT version();
-SELECT PostGIS_Version();
-\\dt
-\\q""", code_top=3.2, size=18, code_size=14)
-
-    d.section("02", "SQL toolkit", "One clear idea per slide — oil-field friendly examples")
+    d.section("01", "SQL toolkit", "One clear idea per slide — oil-field friendly examples")
     d.cards2(
         "Common data types",
         "Numbers & text",
@@ -567,7 +539,7 @@ COMMIT;
 
 CREATE INDEX idx_wells_field ON wells(field_id);""", code_top=3.25, size=16, code_size=13)
 
-    d.section("03", "PostGIS", "Spatial SQL for NISOC assets")
+    d.section("02", "PostGIS", "Spatial SQL for NISOC assets")
     d.slide("What PostGIS adds", [
         "Geometry types: Point, LineString, Polygon",
         "Spatial functions: distance, within, buffer, intersects",
@@ -605,7 +577,7 @@ SELECT ST_Buffer(
   ST_SetSRID(ST_MakePoint(48.70, 31.33), 4326)::geography,
   500)::geometry AS safety_500m;""", code_top=3.15, size=16, code_size=12)
 
-    d.section("04", "Geobox & Inquiry", "executeQuery and the Inquiry tool SQL")
+    d.section("03", "Geobox & Inquiry", "executeQuery and the Inquiry tool SQL")
     d.slide("executeQuery — the contract", [
         "Run parameterized SQL against Geobox layers/tables",
         "Required: sql + params[]",
@@ -693,31 +665,7 @@ JOIN intersect ON INTERSECTS(layer.geom, intersect.geom);
 
 
 def content_fa(d: ThemeDeck):
-    d.section("۰۱", "راه‌اندازی Docker", "پایگاه داده آزمایشگاهی NISOC را بالا بیاورید")
-    d.slide("چرا Docker برای آموزش NISOC؟", [
-        "نسخه یکسان Postgres + PostGIS برای همه مهندسان",
-        "بدون تداخل نصب محلی روی دستگاه‌های مختلف",
-        "با یک دستور محیط تمرین را ریست کنید",
-    ], kicker="محیط", size=19)
-    d.slide("شروع پایگاه داده", [
-        "تصویر: postgis/postgis:15-3.3",
-        "DB: geodb · کاربر geouser · رمز geopass · پورت 5432",
-    ], kicker="docker compose", code="""docker compose up -d
-docker compose ps
-
-# Connection
-# host: localhost  port: 5432
-# database: geodb  user: geouser  password: geopass""", code_top=3.35, size=16, code_size=14)
-    d.slide("اتصال با psql", [
-        "شل داخل کانتینر را باز کنید و PostGIS را بررسی کنید",
-    ], kicker="بررسی", code="""docker exec -it geo-postgres psql -U geouser -d geodb
-
-SELECT version();
-SELECT PostGIS_Version();
-\\dt
-\\q""", code_top=3.2, size=17, code_size=14)
-
-    d.section("۰۲", "جعبه ابزار SQL", "هر اسلاید یک ایده — مثال‌های نفت و گاز")
+    d.section("۰۱", "جعبه ابزار SQL", "هر اسلاید یک ایده — مثال‌های نفت و گاز")
     d.cards2(
         "انواع داده رایج",
         "عدد و متن",
@@ -828,7 +776,7 @@ COMMIT;
 
 CREATE INDEX idx_wells_field ON wells(field_id);""", code_top=3.25, size=15, code_size=13)
 
-    d.section("۰۳", "PostGIS", "SQL مکانی برای دارایی‌های NISOC")
+    d.section("۰۲", "PostGIS", "SQL مکانی برای دارایی‌های NISOC")
     d.slide("PostGIS چه اضافه می‌کند؟", [
         "انواع هندسه: Point، LineString، Polygon",
         "توابع مکانی: فاصله، داخل، بافر، تقاطع",
@@ -866,7 +814,7 @@ SELECT ST_Buffer(
   ST_SetSRID(ST_MakePoint(48.70, 31.33), 4326)::geography,
   500)::geometry AS safety_500m;""", code_top=3.15, size=15, code_size=12)
 
-    d.section("۰۴", "Geobox و استعلام", "executeQuery و SQL ابزار Inquiry")
+    d.section("۰۳", "Geobox و استعلام", "executeQuery و SQL ابزار Inquiry")
     d.slide("قرارداد executeQuery", [
         "اجرای SQL پارامتری روی لایه‌ها/جداول Geobox",
         "الزامی: sql + params[]",
@@ -954,16 +902,19 @@ JOIN intersect ON INTERSECTS(layer.geom, intersect.geom);
 
 
 def build():
-    for lang, path, content in (
-        ("en", r"d:\geo\presentations\NISOC-SQL-PostgreSQL-EN.pptx", content_en),
-        ("fa", r"d:\geo\presentations\NISOC-SQL-PostgreSQL.pptx", content_fa),
+    import os
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    for lang, name, content in (
+        ("en", "NISOC-SQL-PostgreSQL-EN.pptx", content_en),
+        ("fa", "NISOC-SQL-PostgreSQL.pptx", content_fa),
     ):
         d = ThemeDeck(lang)
         d.title_slide()
         d.agenda()
         content(d)
         d.closing()
-        d.finish(path)
+        d.finish(os.path.join(here, name))
 
 
 if __name__ == "__main__":

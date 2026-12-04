@@ -186,10 +186,10 @@ class Deck:
         run(p, "PostgreSQL, SQL,\nPostGIS & Geobox", size=40, bold=True, color=WHITE, font=FONT_TITLE)
         p2 = tf.add_paragraph()
         p2.space_before = Pt(14)
-        run(p2, "From Docker setup to Inquiry spatial SQL.", size=18, color=RGBColor(0xA8, 0xC0, 0xD0))
+        run(p2, "From SQL fundamentals to Inquiry spatial SQL.", size=18, color=RGBColor(0xA8, 0xC0, 0xD0))
         side = slide.shapes.add_textbox(Inches(9.6), Inches(2.4), Inches(3.3), Inches(3.4))
         tf = side.text_frame
-        for i, t in enumerate(["Docker", "SQL toolkit", "PostGIS", "Geobox Inquiry"]):
+        for i, t in enumerate(["SQL toolkit", "PostGIS", "Geobox Inquiry"]):
             p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
             p.space_after = Pt(16)
             run(p, f"0{i+1}   {t}", size=15, color=WHITE)
@@ -249,12 +249,11 @@ class Deck:
         left_rail(slide)
         heading(slide, "Agenda", "Today")
         items = [
-            (1, "Docker setup", "Start PostgreSQL + PostGIS"),
-            (2, "SQL toolkit", "SELECT, CRUD, joins, aggregates"),
-            (3, "PostGIS", "Distance, nearby, containment"),
-            (4, "Geobox Inquiry", "executeQuery + Inquiry SQL"),
+            (1, "SQL toolkit", "SELECT, CRUD, joins, aggregates"),
+            (2, "PostGIS", "Distance, nearby, containment"),
+            (3, "Geobox Inquiry", "executeQuery + Inquiry SQL"),
         ]
-        pos = [(0.7, 1.5), (6.8, 1.5), (0.7, 4.15), (6.8, 4.15)]
+        pos = [(0.7, 1.5), (6.8, 1.5), (3.75, 4.15)]
         for (n, t, b), (x, y) in zip(items, pos):
             card(slide, x, y, 5.8, 2.3, t, b, number=n)
         self._pending.append((slide, page))
@@ -271,7 +270,6 @@ class Deck:
         run(p, "Takeaways", size=36, bold=True, color=WHITE, font=FONT_TITLE)
         for line in [
             "",
-            "Docker gives a repeatable Postgres + PostGIS lab",
             "SQL: filter, write, join, aggregate with clear statements",
             "PostGIS answers where / near / inside questions",
             "Inquiry = INTERSECTS join via executeQuery — keep layer.geom",
@@ -299,36 +297,8 @@ def build():
     d.title()
     d.agenda()
 
-    # ---- Docker (tight) ----
-    d.section("01", "Docker setup", "Get the database running")
-
-    d.slide("Why Docker?", [
-        "Same Postgres + PostGIS version for everyone",
-        "No local install conflicts",
-        "Reset the lab with one command",
-    ], kicker="Environment", size=21)
-
-    d.slide("Start the database", [
-        "Image: postgis/postgis:15-3.3",
-        "DB geodb · user geouser · password geopass · port 5432",
-    ], kicker="docker compose", code="""docker compose up -d
-docker compose ps
-
-# Connection
-# host: localhost  port: 5432
-# database: geodb  user: geouser  password: geopass""", code_top=3.35, size=18, code_size=14)
-
-    d.slide("Connect with psql", [
-        "Open a shell inside the container and verify PostGIS",
-    ], kicker="Check", code="""docker exec -it geo-postgres psql -U geouser -d geodb
-
-SELECT version();
-SELECT PostGIS_Version();
-\\dt
-\\q""", code_top=3.2, size=19, code_size=14)
-
     # ---- SQL ----
-    d.section("02", "SQL toolkit", "One clear idea per slide")
+    d.section("01", "SQL toolkit", "One clear idea per slide")
 
     d.cards2(
         "Common data types",
@@ -454,7 +424,7 @@ COMMIT;
 CREATE INDEX idx_products_category ON products(category_id);""", code_top=3.25, size=17, code_size=13)
 
     # ---- PostGIS ----
-    d.section("03", "PostGIS", "Spatial SQL essentials")
+    d.section("02", "PostGIS", "Spatial SQL essentials")
 
     d.slide("What PostGIS adds", [
         "Geometry types: Point, LineString, Polygon",
@@ -497,7 +467,7 @@ SELECT ST_Buffer(
   1000)::geometry AS zone_1km;""", code_top=3.15, size=17, code_size=12)
 
     # ---- Geobox + Inquiry ----
-    d.section("04", "Geobox & Inquiry", "executeQuery and the Inquiry tool SQL")
+    d.section("03", "Geobox & Inquiry", "executeQuery and the Inquiry tool SQL")
 
     d.slide("executeQuery — the contract", [
         "Run parameterized SQL against Geobox layers/tables",
@@ -601,7 +571,10 @@ JOIN intersect ON INTERSECTS(layer.geom, intersect.geom);
 -- params: layer + intersect (both type Layer)""", code_top=3.15, size=16, code_size=13)
 
     d.closing()
-    d.finish(r"d:\geo\presentations\SQL-PostgreSQL-English.pptx")
+    import os
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    d.finish(os.path.join(here, "SQL-PostgreSQL-English.pptx"))
 
 
 if __name__ == "__main__":

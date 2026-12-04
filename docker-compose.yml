@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgis/postgis:15-3.3
@@ -24,7 +22,7 @@ services:
     image: dpage/pgadmin4:latest
     container_name: geo-pgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@geo.local
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
       PGADMIN_DEFAULT_PASSWORD: admin
       PGADMIN_CONFIG_SERVER_MODE: 'False'
     ports:

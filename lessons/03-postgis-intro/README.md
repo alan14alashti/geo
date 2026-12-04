@@ -293,7 +293,7 @@ ORDER BY r.name;
 
 -- Alternative using ST_Contains
 SELECT 
-    r.name,
+    r.name, 
     r.cuisine
 FROM restaurants r, delivery_zones dz
 WHERE ST_Contains(dz.zone_area, r.location)

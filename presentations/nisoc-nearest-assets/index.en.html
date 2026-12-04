@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nearest Assets — NISOC</title>
+  <link rel="stylesheet" href="geobox-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
+  <script src="geobox-gl.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header class="panel-head">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">N</div>
+          <div>
+            <p class="eyebrow">National Iranian South Oil Company</p>
+            <h1>Nearest Assets</h1>
+          </div>
+        </div>
+        <p class="subtitle">
+          Planning scenario: mark a proposed well or facility site and list the nearest
+          existing wells, pipelines, and facilities by distance.
+        </p>
+        <p class="lang-switch"><a class="linkish" href="index.html">فارسی</a></p>
+      </header>
+
+      <section class="story-card">
+        <p class="story-kicker">User story</p>
+        <p class="story-text">
+          As a planning engineer evaluating a new well location, I click the proposed site
+          and review nearby assets sorted by distance to check clearance and access.
+        </p>
+      </section>
+
+      <section class="block">
+        <div class="row-between">
+          <label>Existing asset layers</label>
+          <button type="button" class="linkish" id="btn-refresh-layers">Refresh</button>
+        </div>
+        <div id="layer-list" class="layer-list">
+          <p class="muted">Preparing map…</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <label>Proposed site</label>
+        <p class="hint" id="site-hint">Click the map to place the proposed site point.</p>
+        <div class="row gap">
+          <button type="button" class="btn ghost" id="btn-clear-site">Clear site</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <label for="radius">Search radius (meters)</label>
+        <input id="radius" type="number" min="100" step="100" value="2000" />
+        <p class="hint">Only assets inside this radius are returned.</p>
+      </section>
+
+      <section class="block">
+        <label for="limit">Max results per layer</label>
+        <input id="limit" type="number" min="1" max="100" step="1" value="20" />
+      </section>
+
+      <section class="block checks">
+        <label class="check">
+          <input type="checkbox" id="opt-show-overlay" checked />
+          Preview found assets on map
+        </label>
+      </section>
+
+      <button type="button" class="btn primary" id="btn-run">Find nearest assets</button>
+      <p id="status" class="status" aria-live="polite">Ready</p>
+
+      <section class="block results-block">
+        <label>Results (sorted by distance)</label>
+        <div id="results" class="results">
+          <p class="muted">No results yet.</p>
+        </div>
+      </section>
+
+      <footer class="panel-foot">
+        NISOC · proposed-site clearance with ST_DWithin / distance · Geobox GL
+      </footer>
+    </aside>
+
+    <div id="map"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

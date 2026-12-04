@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Inquiry Mini Map — Geobox GL</title>
+  <link rel="stylesheet" href="geobox-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
+  <script src="geobox-gl.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header class="panel-head">
+        <p class="eyebrow">Geobox GL · Mini app · <a class="linkish" href="index.fa.html">فارسی</a></p>
+        <h1>Inquiry</h1>
+        <p class="subtitle">Select layers, draw an AOI, run the same INTERSECTS query as Geobox Inquiry.</p>
+      </header>
+
+      <section class="block">
+        <div class="row-between">
+          <label>Target layers</label>
+          <button type="button" class="linkish" id="btn-refresh-layers">Refresh</button>
+        </div>
+        <div id="layer-list" class="layer-list">
+          <p class="muted">Open the map to load layers…</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <label>AOI mode</label>
+        <div class="seg" role="group">
+          <button type="button" class="seg-btn active" data-mode="point">Point</button>
+          <button type="button" class="seg-btn" data-mode="polygon">Polygon</button>
+        </div>
+        <p class="hint" id="aoi-hint">Click the map to place a point. Set radius &gt; 0.</p>
+        <div class="row gap">
+          <button type="button" class="btn ghost" id="btn-clear-aoi">Clear AOI</button>
+          <button type="button" class="btn ghost" id="btn-finish-polygon" hidden>Finish polygon</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <label for="radius">Search radius (meters)</label>
+        <input id="radius" type="number" min="0" step="50" value="500" />
+        <p class="hint">Required for point AOI. Optional buffer for polygon (0 = use polygon as-is).</p>
+      </section>
+
+      <section class="block">
+        <label for="result-title">Result title (optional)</label>
+        <input id="result-title" type="text" placeholder="e.g. downtown check" />
+      </section>
+
+      <section class="block checks">
+        <label class="check">
+          <input type="checkbox" id="opt-save-layer" checked />
+          Save result as Geobox layer
+        </label>
+        <label class="check">
+          <input type="checkbox" id="opt-show-overlay" checked />
+          Preview result on map
+        </label>
+      </section>
+
+      <button type="button" class="btn primary" id="btn-run">Run Inquiry</button>
+      <p id="status" class="status" aria-live="polite">Ready</p>
+
+      <footer class="panel-foot">
+        Flow: AOI layer → optional buffer → executeQuery INTERSECTS → saveQueryAsLayer
+      </footer>
+    </aside>
+
+    <div id="map"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

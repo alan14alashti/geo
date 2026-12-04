@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>استعلام دارایی‌های نفتی — NISOC</title>
+  <link rel="stylesheet" href="geobox-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
+  <script src="geobox-gl.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header class="panel-head">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">N</div>
+          <div>
+            <p class="eyebrow">شرکت ملی مناطق نفت‌خیز جنوب</p>
+            <h1>استعلام دارایی</h1>
+          </div>
+        </div>
+        <p class="subtitle">
+          سناریو عملیاتی: محل حادثه یا دستور کار را مشخص کنید، شعاع ایمنی را تنظیم کنید
+          و چاه‌ها، خطوط لوله و تأسیسات هم‌پوشان را روی نقشه بیابید.
+        </p>
+        <p class="lang-switch"><a class="linkish" href="index.en.html">English</a></p>
+      </header>
+
+      <section class="story-card">
+        <p class="story-kicker">داستان کاربری</p>
+        <p class="story-text">
+          کارشناس HSE در واحد بهره‌برداری، پس از گزارش نشتی احتمالی، نقطه حادثه را روی نقشه علامت می‌زند
+          و با شعاع ایمنی، دارایی‌های در معرض خطر را استعلام می‌کند.
+        </p>
+      </section>
+
+      <section class="block">
+        <div class="row-between">
+          <label>لایه‌های دارایی</label>
+          <button type="button" class="linkish" id="btn-refresh-layers">بازخوانی</button>
+        </div>
+        <div id="layer-list" class="layer-list">
+          <p class="muted">در حال آماده‌سازی نقشه عملیاتی…</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <label>نوع محدوده عملیاتی</label>
+        <div class="seg" role="group">
+          <button type="button" class="seg-btn active" data-mode="point">نقطه حادثه</button>
+          <button type="button" class="seg-btn" data-mode="polygon">محدوده میدان</button>
+        </div>
+        <p class="hint" id="aoi-hint">روی نقشه کلیک کنید تا نقطه حادثه ثبت شود. شعاع ایمنی الزامی است.</p>
+        <div class="row gap">
+          <button type="button" class="btn ghost" id="btn-clear-aoi">پاک کردن محدوده</button>
+          <button type="button" class="btn ghost" id="btn-finish-polygon" hidden>اتمام محدوده</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <label for="radius">شعاع ایمنی (متر)</label>
+        <input id="radius" type="number" min="0" step="50" value="1000" />
+        <p class="hint">برای نقطه حادثه الزامی است (مثلاً ۱۰۰۰ متر). برای محدوده میدان می‌توانید ۰ بگذارید.</p>
+      </section>
+
+      <section class="block">
+        <label for="result-title">عنوان گزارش (اختیاری)</label>
+        <input id="result-title" type="text" placeholder="مثلاً نشتی خط انتقال — واحد شرق" />
+      </section>
+
+      <section class="block checks">
+        <label class="check">
+          <input type="checkbox" id="opt-save-layer" checked />
+          ذخیره لایه نتیجه در Geobox
+        </label>
+        <label class="check">
+          <input type="checkbox" id="opt-show-overlay" checked />
+          پیش‌نمایش دارایی‌های یافت‌شده روی نقشه
+        </label>
+      </section>
+
+      <button type="button" class="btn primary" id="btn-run">اجرای استعلام عملیاتی</button>
+      <p id="status" class="status" aria-live="polite">آماده برای عملیات</p>
+
+      <footer class="panel-foot">
+        NISOC · استعلام مکانی دارایی‌های نفت و گاز · مبتنی بر Geobox GL
+      </footer>
+    </aside>
+
+    <div id="map"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

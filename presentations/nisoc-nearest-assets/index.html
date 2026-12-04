@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نزدیک‌ترین دارایی‌ها — NISOC</title>
+  <link rel="stylesheet" href="geobox-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
+  <script src="geobox-gl.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header class="panel-head">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">N</div>
+          <div>
+            <p class="eyebrow">شرکت ملی مناطق نفت‌خیز جنوب</p>
+            <h1>نزدیک‌ترین دارایی‌ها</h1>
+          </div>
+        </div>
+        <p class="subtitle">
+          سناریو برنامه‌ریزی: محل پیشنهادی چاه یا تأسیسات جدید را مشخص کنید
+          و نزدیک‌ترین چاه‌ها، خطوط لوله و تأسیسات موجود را با فاصله ببینید.
+        </p>
+        <p class="lang-switch"><a class="linkish" href="index.en.html">English</a></p>
+      </header>
+
+      <section class="story-card">
+        <p class="story-kicker">داستان کاربری</p>
+        <p class="story-text">
+          مهندس برنامه‌ریزی می‌خواهد محل حفر چاه جدید را ارزیابی کند.
+          نقطه پیشنهادی را روی نقشه می‌زند و دارایی‌های موجود در شعاع جستجو را
+          به‌ترتیب فاصله می‌بیند تا تداخل و دسترسی را بسنجد.
+        </p>
+      </section>
+
+      <section class="block">
+        <div class="row-between">
+          <label>لایه‌های دارایی موجود</label>
+          <button type="button" class="linkish" id="btn-refresh-layers">بازخوانی</button>
+        </div>
+        <div id="layer-list" class="layer-list">
+          <p class="muted">در حال آماده‌سازی نقشه…</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <label>محل پیشنهادی</label>
+        <p class="hint" id="site-hint">روی نقشه کلیک کنید تا نقطه محل پیشنهادی ثبت شود.</p>
+        <div class="row gap">
+          <button type="button" class="btn ghost" id="btn-clear-site">پاک کردن نقطه</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <label for="radius">شعاع جستجو (متر)</label>
+        <input id="radius" type="number" min="100" step="100" value="2000" />
+        <p class="hint">فقط دارایی‌های داخل این شعاع برگردانده می‌شوند.</p>
+      </section>
+
+      <section class="block">
+        <label for="limit">حداکثر تعداد نتیجه در هر لایه</label>
+        <input id="limit" type="number" min="1" max="100" step="1" value="20" />
+      </section>
+
+      <section class="block checks">
+        <label class="check">
+          <input type="checkbox" id="opt-show-overlay" checked />
+          نمایش دارایی‌های یافت‌شده روی نقشه
+        </label>
+      </section>
+
+      <button type="button" class="btn primary" id="btn-run">یافتن نزدیک‌ترین دارایی‌ها</button>
+      <p id="status" class="status" aria-live="polite">آماده</p>
+
+      <section class="block results-block">
+        <label>نتایج (مرتب‌شده بر اساس فاصله)</label>
+        <div id="results" class="results">
+          <p class="muted">هنوز نتیجه‌ای نیست.</p>
+        </div>
+      </section>
+
+      <footer class="panel-foot">
+        NISOC · ارزیابی محل پیشنهادی با ST_DWithin / فاصله · Geobox GL
+      </footer>
+    </aside>
+
+    <div id="map"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

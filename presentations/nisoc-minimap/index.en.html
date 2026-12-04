@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NISOC Asset Inquiry — National Iranian South Oil Company</title>
+  <link rel="stylesheet" href="geobox-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
+  <script src="geobox-gl.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header class="panel-head">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">N</div>
+          <div>
+            <p class="eyebrow">National Iranian South Oil Company</p>
+            <h1>Asset Inquiry</h1>
+          </div>
+        </div>
+        <p class="subtitle">
+          Operational scenario: mark an incident or work site, set a safety radius,
+          and find intersecting wells, pipelines, and facilities on the map.
+        </p>
+        <p class="lang-switch"><a class="linkish" href="index.html">فارسی</a></p>
+      </header>
+
+      <section class="story-card">
+        <p class="story-kicker">User story</p>
+        <p class="story-text">
+          As an HSE officer in a production unit, after a possible leak report I mark the
+          incident point and inquire which oil assets fall inside the safety buffer.
+        </p>
+      </section>
+
+      <section class="block">
+        <div class="row-between">
+          <label>Asset layers</label>
+          <button type="button" class="linkish" id="btn-refresh-layers">Refresh</button>
+        </div>
+        <div id="layer-list" class="layer-list">
+          <p class="muted">Preparing operational map…</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <label>Operational AOI</label>
+        <div class="seg" role="group">
+          <button type="button" class="seg-btn active" data-mode="point">Incident point</button>
+          <button type="button" class="seg-btn" data-mode="polygon">Field area</button>
+        </div>
+        <p class="hint" id="aoi-hint">Click the map to place the incident point. Safety radius is required.</p>
+        <div class="row gap">
+          <button type="button" class="btn ghost" id="btn-clear-aoi">Clear AOI</button>
+          <button type="button" class="btn ghost" id="btn-finish-polygon" hidden>Finish area</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <label for="radius">Safety radius (meters)</label>
+        <input id="radius" type="number" min="0" step="50" value="1000" />
+        <p class="hint">Required for incident point (e.g. 1000 m). For field polygon you may use 0.</p>
+      </section>
+
+      <section class="block">
+        <label for="result-title">Report title (optional)</label>
+        <input id="result-title" type="text" placeholder="e.g. transfer-line leak — East unit" />
+      </section>
+
+      <section class="block checks">
+        <label class="check">
+          <input type="checkbox" id="opt-save-layer" checked />
+          Save result layer in Geobox
+        </label>
+        <label class="check">
+          <input type="checkbox" id="opt-show-overlay" checked />
+          Preview found assets on map
+        </label>
+      </section>
+
+      <button type="button" class="btn primary" id="btn-run">Run operational inquiry</button>
+      <p id="status" class="status" aria-live="polite">Ready for operations</p>
+
+      <footer class="panel-foot">
+        NISOC · Oil &amp; gas spatial asset inquiry · powered by Geobox GL
+      </footer>
+    </aside>
+
+    <div id="map"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

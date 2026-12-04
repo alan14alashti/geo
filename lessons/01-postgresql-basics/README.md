@@ -237,7 +237,7 @@ ALTER TABLE users RENAME COLUMN full_name TO name;
 
 -- Change column type
 ALTER TABLE users ALTER COLUMN age TYPE SMALLINT;
-
+/
 -- Add constraint
 ALTER TABLE users ADD CONSTRAINT check_age CHECK (age >= 18);
 ```
@@ -429,4 +429,3 @@ You now understand:
 ---
 
 Happy learning! 🚀
-

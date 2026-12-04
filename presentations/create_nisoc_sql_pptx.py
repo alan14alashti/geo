@@ -396,7 +396,7 @@ class ThemeDeck:
             pos = [(6.8, 2.1), (0.7, 2.1), (3.75, 4.45)]
         else:
             items = [
-                (1, "SQL toolkit", "Read, write, join, aggregate — one slide each"),
+                (1, "SQL toolkit", "Read, write, join, aggregate"),
                 (2, "PostGIS", "Distance, nearby, containment"),
                 (3, "Geobox Inquiry", "executeQuery + Inquiry SQL"),
             ]
@@ -461,7 +461,7 @@ class ThemeDeck:
 
 def content_en(d: ThemeDeck):
     # ---- Part 02 SQL ----
-    d.section("01", "SQL toolkit", "One clear idea per slide — oil-field friendly examples for every instruction.")
+    d.section("01", "SQL toolkit", "Core SQL instructions with practical oil-field examples.")
 
     d.cards2(
         "Common data types",
@@ -869,7 +869,7 @@ SELECT ST_SetSRID(ST_MakePoint(48.68, 31.32), 4326);""",
             "First and last polygon vertices must match",
         ],
         kicker="Example",
-        desc="The book builds from points to lines and areas — the same types you need for NISOC assets.",
+        desc="Build from points to lines and areas — the same types used for NISOC assets.",
         code="""SELECT ST_GeomFromText(
   'LINESTRING(48.68 31.32, 48.70 31.33, 48.72 31.31)', 4326);
 
@@ -898,9 +898,9 @@ CREATE INDEX idx_restaurants_geom ON restaurants USING GIST (geom);""",
         code_size=12,
     )
     d.slide(
-        "Load sample points (book-style)",
+        "Load sample points",
         [
-            "Classic teaching set: landmarks / restaurants in Manhattan",
+            "Sample set: landmarks / restaurants in Manhattan",
             "Same pattern later with wells near Ahvaz",
         ],
         kicker="Example",
@@ -1019,7 +1019,7 @@ ORDER BY m;""",
         "Point in polygon — ST_Within",
         [
             "ST_Within(point, polygon) → is the well inside the zone?",
-            "Delivery zones in the book ≈ HSE / lease zones at NISOC",
+            "Delivery zones ≈ HSE / lease zones at NISOC",
         ],
         kicker="Example",
         desc="Containment asks which points fall inside which areas.",
@@ -1117,7 +1117,7 @@ ORDER BY area_sqm DESC;""",
             "Never mix SRIDs inside one ST_Distance call",
         ],
         kicker="CRS",
-        desc="The book warns often: transform explicitly. Silent SRID mismatches produce nonsense distances.",
+        desc="Transform explicitly between SRIDs. Silent mismatches produce wrong distances.",
         code="""SELECT name,
   ST_AsText(ST_Transform(geom, 3857)) AS webmercator
 FROM wells
@@ -1147,7 +1147,7 @@ WHERE w.geom && z.geom
             "Useful for “coverage of all wells in a field” views",
         ],
         kicker="Example",
-        desc="Aggregate spatial tools from later book chapters — combine shapes, then summarize them.",
+        desc="Aggregate spatial tools: combine shapes, then summarize them.",
         code="""SELECT ST_Union(ST_Buffer(geom::geography, 300)::geometry)
   AS coverage
 FROM wells WHERE field_name = 'Ahvaz';

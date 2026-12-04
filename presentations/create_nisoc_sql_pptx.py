@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
-"""NISOC-branded SQL / PostgreSQL / PostGIS course deck (English only).
-
-One instruction per slide with a class-readable description under the title.
-PostGIS examples patterned after PostGIS in Action (Obe & Hsu), plus NISOC adaptations.
-No separate speaker-hint files — read the slide descriptions in class.
-"""
+"""NISOC-branded SQL / PostgreSQL / PostGIS course deck (English)."""
 
 from pathlib import Path
 
@@ -396,7 +391,7 @@ class ThemeDeck:
             items = [
                 (1, "راه‌اندازی Docker", "PostgreSQL + PostGIS یکسان برای همه"),
                 (2, "جعبه ابزار SQL", "خواندن، نوشتن، JOIN، تجمیع — هر دستور یک اسلاید"),
-                (3, "PostGIS", "مثال‌های PostGIS in Action + دارایی‌های NISOC"),
+                (3, "PostGIS", "فاصله، نزدیکی، داخل محدوده"),
                 (4, "استعلام Geobox", "executeQuery و SQL استعلام"),
             ]
             pos = [(6.8, 1.85), (0.7, 1.85), (6.8, 4.35), (0.7, 4.35)]
@@ -404,7 +399,7 @@ class ThemeDeck:
             items = [
                 (1, "Docker setup", "Same Postgres + PostGIS for everyone"),
                 (2, "SQL toolkit", "Read, write, join, aggregate — one slide each"),
-                (3, "PostGIS", "PostGIS in Action patterns + NISOC assets"),
+                (3, "PostGIS", "Distance, nearby, containment"),
                 (4, "Geobox Inquiry", "executeQuery + Inquiry SQL"),
             ]
             pos = [(0.7, 1.85), (6.8, 1.85), (0.7, 4.35), (6.8, 4.35)]
@@ -432,7 +427,7 @@ class ThemeDeck:
             "",
             "Docker محیط یکسان Postgres + PostGIS می‌سازد",
             "هر دستور SQL یک ایده واضح با مثال نفت و گاز دارد",
-            "PostGIS (الگوی PostGIS in Action): فاصله، نزدیکی، داخل، بافر",
+            "PostGIS: فاصله، نزدیکی، داخل، بافر",
             "استعلام = JOIN با INTERSECTS از طریق executeQuery — لایه.geom حفظ شود",
             "",
             "پرسش و پاسخ",
@@ -441,7 +436,7 @@ class ThemeDeck:
             "",
             "Docker gives a repeatable Postgres + PostGIS lab",
             "Each SQL instruction is one clear idea with oil-field examples",
-            "PostGIS (PostGIS in Action patterns): distance, nearby, inside, buffer",
+            "PostGIS: distance, nearby, inside, buffer",
             "Inquiry = INTERSECTS join via executeQuery — keep layer.geom",
             "",
             "Questions?",
@@ -470,7 +465,7 @@ class ThemeDeck:
 
 def content_en(d: ThemeDeck):
     # ---- Part 01 Docker ----
-    d.section("01", "Docker setup", "Read each slide description aloud — it is the teaching note for that topic.")
+    d.section("01", "Docker setup", "Get the NISOC lab database running the same way on every machine.")
 
     d.slide(
         "Why Docker for NISOC training?",
@@ -822,11 +817,11 @@ CREATE INDEX idx_wells_name ON wells(well_name);""",
         code_size=14,
     )
 
-    # ---- Part 03 PostGIS (PostGIS in Action style) ----
+    # ---- Part 03 PostGIS ----
     d.section(
         "03",
         "PostGIS",
-        "Spatial SQL patterned after PostGIS in Action (Obe & Hsu) — then adapted to NISOC assets.",
+        "Spatial SQL for NISOC assets — distance, nearby, inside, and buffer.",
     )
     d.slide(
         "What PostGIS adds",
@@ -845,10 +840,10 @@ CREATE INDEX idx_wells_name ON wells(well_name);""",
         [
             "CREATE EXTENSION once per database",
             "Already applied in this lab’s init script",
-            "Check version before teaching spatial SQL",
+            "Check version before any spatial SQL",
         ],
-        kicker="Setup · PostGIS in Action",
-        desc="Every PostGIS book and course starts here: confirm the extension is alive in your database.",
+        kicker="Setup",
+        desc="Confirm the PostGIS extension is enabled before any spatial SQL.",
         code="""CREATE EXTENSION IF NOT EXISTS postgis;
 
 SELECT PostGIS_Version();
@@ -862,8 +857,8 @@ SELECT PostGIS_Full_Version();""",
             "geography — spheroidal math; distances in meters on WGS84",
             "Cast with ::geography when you need meters on lat/lon data",
         ],
-        kicker="Core idea · PostGIS in Action",
-        desc="PostGIS in Action stresses this choice early: use geography for real-world meter distances on lon/lat points.",
+        kicker="Core idea",
+        desc="Use geography when you need real-world meter distances on lon/lat points.",
         code="""-- Degrees (not meters!) on geometry 4326
 SELECT ST_Distance(a.geom, b.geom) FROM ...;
 
@@ -892,8 +887,8 @@ WHERE srid IN (4326, 3857);""",
             "ST_GeomFromText builds geometry from text",
             "Pass SRID as the second argument",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="PostGIS in Action introduces points with Well-Known Text — the same pattern used throughout the book.",
+        kicker="Example",
+        desc="Build points with Well-Known Text: POINT(longitude latitude) and an SRID.",
         code="""-- Empire State Building (lon lat)
 SELECT ST_GeomFromText('POINT(-73.9857 40.7484)', 4326);
 
@@ -909,7 +904,7 @@ SELECT ST_AsText(
             "Often clearer than WKT strings in application code",
             "x = longitude, y = latitude for SRID 4326",
         ],
-        kicker="Example · PostGIS in Action",
+        kicker="Example",
         desc="Constructors avoid string quoting mistakes. Set the SRID in the same expression.",
         code="""SELECT ST_SetSRID(ST_MakePoint(-73.9857, 40.7484), 4326);
 
@@ -924,7 +919,7 @@ SELECT ST_SetSRID(ST_MakePoint(48.68, 31.32), 4326);""",
             "Polygon — fields, lease blocks, HSE zones (closed ring)",
             "First and last polygon vertices must match",
         ],
-        kicker="Example · PostGIS in Action",
+        kicker="Example",
         desc="The book builds from points to lines and areas — the same types you need for NISOC assets.",
         code="""SELECT ST_GeomFromText(
   'LINESTRING(48.68 31.32, 48.70 31.33, 48.72 31.31)', 4326);
@@ -942,7 +937,7 @@ SELECT ST_GeomFromText(
             "Without GiST, ST_DWithin scans every row",
         ],
         kicker="DDL",
-        desc="PostGIS in Action treats the spatial index as part of table design — not an optional later tweak.",
+        desc="Treat the spatial index as part of table design — not an optional later tweak.",
         code="""CREATE TABLE restaurants (
   id SERIAL PRIMARY KEY,
   name VARCHAR(200) NOT NULL,
@@ -959,8 +954,8 @@ CREATE INDEX idx_restaurants_geom ON restaurants USING GIST (geom);""",
             "Classic teaching set: landmarks / restaurants in Manhattan",
             "Same pattern later with wells near Ahvaz",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="Insert lon/lat points with ST_MakePoint — the approach used in PostGIS in Action sample chapters.",
+        kicker="Example",
+        desc="Insert lon/lat points with ST_MakePoint and ST_SetSRID.",
         code="""INSERT INTO restaurants (name, cuisine, rating, geom) VALUES
  ('Pizza Palace',  'Italian',  4.5,
   ST_SetSRID(ST_MakePoint(-73.9851, 40.7580), 4326)),
@@ -977,8 +972,8 @@ CREATE INDEX idx_restaurants_geom ON restaurants USING GIST (geom);""",
             "ST_AsText returns WKT for debugging",
             "Prefer these over opaque binary geometry",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="Always inspect what you stored. Coordinate extractors are chapter-one tools in the book.",
+        kicker="Example",
+        desc="Always inspect what you stored — extract coordinates and WKT for debugging.",
         code="""SELECT name,
        ST_X(geom) AS lon,
        ST_Y(geom) AS lat,
@@ -993,7 +988,7 @@ FROM restaurants;""",
             "Useful bridge from SQL to Geobox / Leaflet / MapLibre",
         ],
         kicker="Output",
-        desc="Export geometry in a web-friendly format without leaving SQL — a common PostGIS in Action pattern.",
+        desc="Export geometry in a web-friendly format without leaving SQL.",
         code="""SELECT name, ST_AsGeoJSON(geom) AS geojson
 FROM restaurants;""",
         code_size=14,
@@ -1005,8 +1000,8 @@ FROM restaurants;""",
             "Order by distance to rank nearest first",
             "Result unit is meters on WGS84",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="Classic book pattern: distance from a fixed landmark (here, Times Square) to every restaurant.",
+        kicker="Example",
+        desc="Distance from a fixed landmark (here, Times Square) to every restaurant.",
         code="""SELECT name,
   ST_Distance(
     geom::geography,
@@ -1023,8 +1018,8 @@ ORDER BY meters;""",
             "Uses the spatial index when written correctly",
             "Prefer ST_DWithin over “distance < N” filters",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="The book’s go-to proximity filter: restaurants within 500 m of Times Square.",
+        kicker="Example",
+        desc="Proximity filter: restaurants within 500 m of Times Square.",
         code="""SELECT name, cuisine, rating
 FROM restaurants
 WHERE ST_DWithin(
@@ -1041,8 +1036,8 @@ ORDER BY name;""",
             "Works with a GiST index on geometry",
             "LIMIT N gives the N closest rows",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="PostGIS in Action shows KNN ordering for “closest places to me” without computing every distance first.",
+        kicker="Example",
+        desc="KNN ordering finds the closest places efficiently with a GiST index.",
         code="""SELECT name, cuisine,
   ST_Distance(
     geom::geography,
@@ -1060,7 +1055,7 @@ LIMIT 3;""",
             "Swap restaurants for wells; Times Square for a site point",
         ],
         kicker="Adapt to oil field",
-        desc="Transfer the PostGIS in Action proximity pattern to NISOC: wells within 2 km of an incident or plant.",
+        desc="Same proximity pattern for NISOC: wells within 2 km of an incident or plant.",
         code="""SELECT name,
   ST_Distance(geom::geography,
     ST_SetSRID(ST_MakePoint(48.70, 31.33), 4326)::geography) AS m
@@ -1077,8 +1072,8 @@ ORDER BY m;""",
             "ST_Within(point, polygon) → is the well inside the zone?",
             "Delivery zones in the book ≈ HSE / lease zones at NISOC",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="Containment is a core relationship chapter: which points fall inside which areas.",
+        kicker="Example",
+        desc="Containment asks which points fall inside which areas.",
         code="""SELECT r.name, r.cuisine, z.zone_name
 FROM restaurants r
 JOIN delivery_zones z ON ST_Within(r.geom, z.geom);
@@ -1096,8 +1091,8 @@ JOIN hse_zones z ON ST_Within(w.geom, z.geom);""",
             "ST_Within(B, A) — B is completely inside A",
             "For points-in-zone they are mirrors of each other",
         ],
-        kicker="Relationships · PostGIS in Action",
-        desc="The book carefully distinguishes relationship predicates — pick the argument order that matches your mental model.",
+        kicker="Relationships",
+        desc="Pick the argument order that matches your mental model: contains vs within.",
         code="""SELECT r.name
 FROM restaurants r, delivery_zones z
 WHERE ST_Contains(z.geom, r.geom)
@@ -1111,8 +1106,8 @@ WHERE ST_Contains(z.geom, r.geom)
             "Works for point↔polygon, line↔polygon, etc.",
             "Foundation of Geobox Inquiry SQL later",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="Intersection joins are how you ask “which assets touch this area?” — parcels & roads in the book, wells & AOI at NISOC.",
+        kicker="Example",
+        desc="Intersection joins ask which assets touch this area — wells and AOI at NISOC.",
         code="""SELECT w.name, z.zone_name
 FROM wells w
 JOIN zones z ON ST_Intersects(w.geom, z.geom);""",
@@ -1125,8 +1120,8 @@ JOIN zones z ON ST_Intersects(w.geom, z.geom);""",
             "Cast to geography for meter buffers on lon/lat",
             "Book: delivery radius · NISOC: HSE safety radius",
         ],
-        kicker="Example · PostGIS in Action",
-        desc="Buffers turn a point incident into a polygon you can join against — a staple PostGIS in Action technique.",
+        kicker="Example",
+        desc="Buffers turn a point incident into a polygon you can join against.",
         code="""SELECT ST_Buffer(
   ST_SetSRID(ST_MakePoint(-73.9855, 40.7580), 4326)::geography,
   1000)::geometry AS area_1km;
@@ -1158,7 +1153,7 @@ ORDER BY length_m DESC;""",
             "Compare lease blocks or HSE zones objectively",
         ],
         kicker="Measurements",
-        desc="Area queries mirror the measurement chapters in PostGIS in Action — always mind the units.",
+        desc="For area queries, cast to geography so the answer is in square meters.",
         code="""SELECT zone_name,
   ST_Area(geom::geography) AS area_sqm
 FROM hse_zones
@@ -1172,7 +1167,7 @@ ORDER BY area_sqm DESC;""",
             "Keep storage in 4326; transform when a tool needs 3857",
             "Never mix SRIDs inside one ST_Distance call",
         ],
-        kicker="CRS · PostGIS in Action",
+        kicker="CRS",
         desc="The book warns often: transform explicitly. Silent SRID mismatches produce nonsense distances.",
         code="""SELECT name,
   ST_AsText(ST_Transform(geom, 3857)) AS webmercator
@@ -1187,8 +1182,8 @@ LIMIT 5;""",
             "Often used before precise ST_Intersects",
             "GiST indexes accelerate && and many ST_ functions",
         ],
-        kicker="Performance · PostGIS in Action",
-        desc="PostGIS in Action teaches bbox filters as the first cut — then refine with exact predicates.",
+        kicker="Performance",
+        desc="Use a bounding-box filter as the first cut — then refine with exact predicates.",
         code="""SELECT w.name
 FROM wells w, zones z
 WHERE w.geom && z.geom
@@ -1202,7 +1197,7 @@ WHERE w.geom && z.geom
             "ST_Collect gathers geometries; Centroid finds a center",
             "Useful for “coverage of all wells in a field” views",
         ],
-        kicker="Example · PostGIS in Action",
+        kicker="Example",
         desc="Aggregate spatial tools from later book chapters — combine shapes, then summarize them.",
         code="""SELECT ST_Union(ST_Buffer(geom::geography, 300)::geometry)
   AS coverage
@@ -1295,7 +1290,7 @@ FROM wells WHERE field_name = 'Ahvaz';""",
             "SELECT layer.geom explicitly so geometry is preserved",
         ],
         kicker="The query",
-        desc="This is ST_Intersects in Geobox dialect — same idea as the PostGIS in Action spatial join slides.",
+        desc="This is ST_Intersects in Geobox dialect — test overlap, then return layer.geom.",
         code="""SELECT layer.geom, layer.*
 FROM layer
 JOIN intersect
@@ -1328,7 +1323,7 @@ JOIN intersect
             "Buffer builds a polygon AOI, then Inquiry SQL runs on that",
         ],
         kicker="Before the join",
-        desc="Same ST_Buffer idea as PostGIS in Action — meters on geography — then the intersect join.",
+        desc="Buffer in meters on geography, then run the intersect join.",
         code="""-- Buffer the AOI layer (distance in meters)
 SELECT layer.*,
   (ST_Buffer((ST_Transform(geom, 4326))::geography, distance))::geometry
@@ -1357,7 +1352,7 @@ FROM layer;
         ],
         kicker="Bridge",
         desc="If you can write the PostGIS join, you can write Inquiry — only the relation names become parameters.",
-        code="""-- Lesson / PostGIS in Action style
+        code="""-- Lesson style
 SELECT w.* FROM wells w
 JOIN zones z ON ST_Intersects(w.geom, z.geom);
 

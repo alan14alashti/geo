@@ -421,7 +421,7 @@ class ThemeDeck:
 # ---------- English content ----------
 def content_en(d: ThemeDeck):
     # ===== HTML =====
-    d.section("01", "HTML", "Read each description aloud — it is the teaching note for that slide.")
+    d.section("01", "HTML", "The structure of every web page.")
 
     d.slide(
         "What is HTML?",
@@ -432,7 +432,7 @@ def content_en(d: ThemeDeck):
             "For NISOC apps: panel markup + a #map container",
         ],
         kicker="Basics",
-        desc="HTML is structure only. In class: open a mini-app and point at the panel and the map div — that is all HTML.",
+        desc="HTML is structure only — the panel and the map host are markup; look and behavior come next.",
         size=16,
     )
     d.slide(
@@ -477,7 +477,7 @@ def content_en(d: ThemeDeck):
             "Void elements have no close tag: img, input, br, meta",
         ],
         kicker="Syntax",
-        desc="Read the example left to right: tag name, then attributes, then content. That pattern repeats everywhere.",
+        desc="Read each element left to right: tag name, then attributes, then content.",
         code="""<button id="run" class="primary" type="button">
   Run Inquiry
 </button>
@@ -583,7 +583,7 @@ def content_en(d: ThemeDeck):
     )
 
     # ===== CSS =====
-    d.section("02", "CSS", "Look, layout, and responsive UI — descriptions are the class talking points.")
+    d.section("02", "CSS", "Look, layout, and responsive UI.")
 
     d.slide(
         "What is CSS?",
@@ -696,7 +696,7 @@ body {
             "Map grows with flex: 1 to fill remaining space",
         ],
         kicker="Primary layout",
-        desc="This is the main layout for both NISOC demos. Read the CSS top to bottom in class.",
+        desc="This is the main layout for both NISOC demos: fixed panel width, map grows with flex.",
         code="""html, body, #app { height: 100%; margin: 0; }
 #app { display: flex; }
 #panel {
@@ -807,7 +807,7 @@ button:active { transform: translateY(0); }""",
     )
 
     # ===== JavaScript =====
-    d.section("03", "JavaScript", "Behavior, DOM, and async APIs — read the description, then the code.")
+    d.section("03", "JavaScript", "Behavior, DOM, and async APIs.")
 
     d.slide(
         "What is JavaScript?",
@@ -989,7 +989,7 @@ layers.forEach((layer) => {
             "console.error for developers; setStatus for operators",
         ],
         kicker="Reliability",
-        desc="In class, force an error once (no AOI) so engineers see why status text matters.",
+        desc="Force a missing-AOI case once so operators see why status text matters.",
         size=16,
     )
     d.slide(
@@ -1202,7 +1202,7 @@ LIMIT n;""",
             "HTML button → JS handler → Inquiry steps in order",
         ],
         kicker="Putting it together",
-        desc="Read this handler line by line in class — it is the whole Inquiry story in one function.",
+        desc="This handler is the whole Inquiry story in one function — follow it step by step.",
         code="""document.getElementById('run-inquiry').onclick = async () => {
   if (!aoiFeature) return setStatus('Draw AOI first');
   const radius = Number(document.getElementById('radius').value) || 0;
@@ -1224,7 +1224,7 @@ LIMIT n;""",
             "Course demos live under presentations/",
         ],
         kicker="Layout",
-        desc="Open these folders after the slides. index.en.html is the English entry point.",
+        desc="Demo folders include index files, styles, app logic, and Geobox assets.",
         code="""presentations/
   nisoc-minimap/           # HSE Inquiry
   nisoc-nearest-assets/    # Distance ranking
@@ -1248,7 +1248,7 @@ LIMIT n;""",
             "Tweak HTML/CSS panel · re-test the flow",
         ],
         kicker="Lab",
-        desc="End of course: every trainee runs both demos once. The slide text is the lab brief — no separate teacher hints.",
+        desc="Finish by running both demos once: Inquiry, then nearest assets.",
         size=16,
     )
 

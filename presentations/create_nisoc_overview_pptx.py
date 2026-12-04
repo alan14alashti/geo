@@ -307,42 +307,30 @@ def content(d: Deck):
     d.section(
         "01",
         "Why this course",
-        "NISOC engineers need the same skill chain: ask spatial questions in SQL, then run them from a map UI.",
+        "NISOC engineers need one skill chain: ask spatial questions in SQL, then run them from a map UI.",
     )
     d.slide(
         "What we want to do",
         [
-            "Train one shared path for oil-field spatial work",
+            "Build one shared path for oil-field spatial work",
             "Connect database skills to a browser map tool",
-            "Use NISOC-style examples: wells, pipelines, HSE AOIs",
-            "Finish with mini-apps you can open and operate",
+            "Practice with wells, pipelines, and HSE areas of interest",
+            "Finish by operating a working Inquiry mini-app",
         ],
         kicker="Goal",
-        desc="This is not three separate courses. It is one operational path from data → interface → live Inquiry.",
+        desc="One operational path — from data questions, to the interface, to a live spatial inquiry on the map.",
         size=17,
     )
     d.slide(
         "Who it is for",
         [
             "Engineers and specialists who work with NISOC asset maps",
-            "People who need to filter, join, and measure locations in SQL",
-            "People who will click Run Inquiry in a web panel — and should understand why it works",
+            "Anyone who needs to filter, join, and measure locations in SQL",
+            "Anyone who will run Inquiry from a web panel and must understand why it works",
         ],
         kicker="Audience",
-        desc="Read this aloud: every module exists so the final mini-app is understandable, not magical.",
+        desc="Every module exists so the final mini-app is clear and operable — not a black box.",
         size=17,
-    )
-    d.slide(
-        "Course materials (English only)",
-        [
-            "NISOC-Course-Overview-EN.pptx — this deck",
-            "NISOC-SQL-PostgreSQL-EN.pptx — SQL / PostgreSQL / PostGIS",
-            "NISOC-HTML-CSS-JS-EN.pptx — web UI + Geobox wiring",
-            "Demos: presentations/nisoc-minimap and nisoc-nearest-assets",
-        ],
-        kicker="What you open",
-        desc="Two teaching decks plus this overview. Descriptions are written on each slide for reading in class.",
-        size=16,
     )
 
     d.section(
@@ -354,37 +342,37 @@ def content(d: Deck):
     d.slide(
         "Stage 1 — SQL & PostGIS",
         [
-            "Build the lab with Docker (shared Postgres + PostGIS)",
-            "Learn read/write SQL with oil-field tables",
-            "Learn spatial questions: distance, nearby, inside, buffer, intersects",
-            "Connect lesson SQL to Geobox Inquiry SQL",
+            "Shared Postgres + PostGIS lab environment",
+            "Read and write SQL with oil-field tables",
+            "Spatial questions: distance, nearby, inside, buffer, intersects",
+            "Bridge from table SQL to Geobox Inquiry SQL",
         ],
         kicker="What we do",
-        desc="In this stage you learn to ask clear questions of asset data — including where / near / inside.",
+        desc="Learn to ask clear questions of asset data — including where, near, and inside.",
         size=16,
     )
     d.slide(
         "Stage 2 — HTML, CSS, JavaScript",
         [
-            "HTML: panel structure, forms, #map host",
-            "CSS: Flex shell, NISOC panel polish, responsive layout",
-            "JavaScript: DOM, events, async/await, executeQuery payloads",
-            "Geobox GL: Server + Map + openMap",
+            "HTML: panel structure, forms, map host",
+            "CSS: side panel + map layout and UI polish",
+            "JavaScript: events, async calls, Inquiry payloads",
+            "Geobox GL: connect server, open map, show results",
         ],
         kicker="What we do",
-        desc="In this stage you build the operator interface that sits beside the map and talks to Geobox.",
+        desc="Build the operator interface that sits beside the map and talks to Geobox.",
         size=16,
     )
     d.slide(
         "Stage 3 — Implement the mini-app",
         [
-            "nisoc-minimap — HSE Inquiry with INTERSECTS",
-            "nisoc-nearest-assets — rank assets by distance",
+            "HSE Inquiry: find assets that touch an AOI",
+            "Nearest assets: rank wells and pipelines by distance",
             "Select layers · draw AOI · optional buffer · Run",
-            "See matching features on the live map",
+            "Review matching features on the live map",
         ],
         kicker="What we do",
-        desc="This is the proof: the same SQL ideas run from a real HTML/CSS/JS panel on a Geobox map.",
+        desc="Prove the full chain: the same spatial ideas run from a real panel on a live Geobox map.",
         size=16,
     )
 
@@ -399,88 +387,46 @@ def content(d: Deck):
             "Write SELECT / WHERE / JOIN / GROUP BY with confidence",
             "Create spatial tables and GiST indexes",
             "Answer nearby / inside / buffer questions in PostGIS",
-            "Explain why Inquiry uses INTERSECTS and keeps layer.geom",
+            "Explain why Inquiry uses INTERSECTS and keeps original geometry",
         ],
         kicker="Outcomes",
-        desc="You leave Stage 1 able to read and write the spatial SQL that powers the mini-app.",
+        desc="You can read and write the spatial SQL that powers the mini-app.",
         size=16,
     )
     d.slide(
         "After HTML · CSS · JavaScript",
         [
             "Build a clean panel + map page from scratch",
-            "Style a usable NISOC-looking operator UI",
-            "Handle clicks and async Geobox calls without race bugs",
-            "Keep tokens in config.js — never on slides",
+            "Style a clear operator UI for NISOC work",
+            "Handle clicks and async Geobox calls in the right order",
+            "Keep credentials in configuration — not in the page UI",
         ],
         kicker="Outcomes",
-        desc="You leave Stage 2 able to own the front end of an operational map tool.",
+        desc="You can own the front end of an operational map tool.",
         size=16,
     )
     d.slide(
         "After the mini-app lab",
         [
-            "Run HSE Inquiry: AOI → buffer (if needed) → INTERSECTS → results",
-            "Run nearest-assets: site point → ST_DWithin → ranked distances",
-            "Change panel HTML/CSS and re-test the flow",
-            "Connect classroom SQL to a tool operators can use",
+            "Run HSE Inquiry: AOI → buffer if needed → INTERSECTS → results",
+            "Run nearest-assets: site point → distance filter → ranked list",
+            "Adjust the panel layout and re-test the flow",
+            "Adapt the pattern to real NISOC workflows",
         ],
         kicker="Outcomes",
-        desc="You leave Stage 3 with working demos, not only theory — ready to adapt for NISOC workflows.",
+        desc="You finish with a working tool pattern — ready to reuse on the job.",
         size=16,
     )
     d.slide(
-        "End capability (pass the course)",
+        "End capability",
         [
             "Ask spatial questions about oil & gas assets in SQL",
             "Build the web UI that collects AOI, radius, and layer choice",
-            "Call Geobox executeQuery safely and show results on the map",
-            "Demonstrate Inquiry and nearest-asset workflows live",
+            "Call Geobox executeQuery and show results on the map",
+            "Operate Inquiry and nearest-asset workflows end to end",
         ],
         kicker="Final achievement",
-        desc="Passing means you can explain and operate the full chain: data → SQL → panel → map → result.",
-        size=16,
-    )
-
-    d.section(
-        "04",
-        "How we use class time",
-        "Slides carry the teaching text. Labs prove the skill.",
-    )
-    d.slide(
-        "How to follow each module",
-        [
-            "Read the description under each slide title in class",
-            "Walk the code example on the projector",
-            "Then open the matching mini-app folder and try it",
-            "No separate teacher-hint files — the deck is the script",
-        ],
-        kicker="Classroom",
-        desc="If you can read the slide description, you can teach the slide. Labs lock the learning in.",
-        size=16,
-    )
-    d.slide(
-        "Suggested order in class",
-        [
-            "1. This overview (goals and outcomes)",
-            "2. SQL / PostgreSQL / PostGIS deck",
-            "3. HTML / CSS / JavaScript + Geobox deck",
-            "4. Live labs: nisoc-minimap, then nisoc-nearest-assets",
-        ],
-        kicker="Agenda for the full course",
-        desc="Keep this order. The mini-app only makes sense after SQL and the web stack.",
-        size=16,
-    )
-    d.slide(
-        "Success checklist",
-        [
-            "Can write a nearby-wells PostGIS query",
-            "Can build panel + #map with Flex",
-            "Can wire Run → create AOI → buffer → executeQuery",
-            "Can demo Inquiry and nearest-assets without a script beside the slides",
-        ],
-        kicker="Pass criteria",
-        desc="Use this list at the end of the course. If all four are true, the training path worked.",
+        desc="You can explain and operate the full chain: data → SQL → panel → map → result.",
         size=16,
     )
 

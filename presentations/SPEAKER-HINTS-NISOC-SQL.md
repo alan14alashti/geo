@@ -5,7 +5,7 @@ Present with:
 - `NISOC-SQL-PostgreSQL-EN.pptx` (EN)
 
 Title slide opens with **Prepared for NISOC** / **ارائه برای NISOC**.  
-Oil theme (navy + gold). Pace ≈ **60–75 minutes**.
+Oil theme (navy + gold). Pace ≈ **55–70 minutes**.
 
 Do **not** show real access tokens. Prefer oil-field examples (wells, fields, pipelines).
 
@@ -14,23 +14,11 @@ Do **not** show real access tokens. Prefer oil-field examples (wells, fields, pi
 ## Opening
 
 **Title** — This course is for NISOC engineers: SQL → spatial → Inquiry.  
-**Agenda** — Docker → SQL toolkit → PostGIS → Geobox Inquiry.
+**Agenda** — SQL toolkit → PostGIS → Geobox Inquiry.
 
 ---
 
-## Part 01 — Docker
-
-| Slide | Say |
-|---|---|
-| Why Docker | Same lab for every trainee; no install fights. |
-| Start DB | Walk `docker compose up -d` and connection string. |
-| psql check | Prove Postgres + PostGIS versions live. |
-
-**Bridge:** “Database ready — learn the language of data.”
-
----
-
-## Part 02 — SQL toolkit
+## Part 01 — SQL toolkit
 
 Keep **one idea per slide**. Use wells/fields examples.
 
@@ -40,7 +28,7 @@ Order: types → CREATE → SELECT → WHERE → ORDER/LIMIT → INSERT → UPDA
 
 ---
 
-## Part 03 — PostGIS
+## Part 02 — PostGIS
 
 | Slide | Say |
 |---|---|
@@ -53,7 +41,7 @@ Order: types → CREATE → SELECT → WHERE → ORDER/LIMIT → INSERT → UPDA
 
 ---
 
-## Part 04 — Geobox & Inquiry
+## Part 03 — Geobox & Inquiry
 
 | Slide | Say |
 |---|---|

@@ -181,7 +181,7 @@ def make_title_slide(prs, total):
 
     p2 = tf.add_paragraph()
     set_rtl_paragraph(p2, PP_ALIGN.CENTER)
-    add_run(p2, "از راه‌اندازی با Docker تا داده‌های مکانی", size=22, color=RGBColor(0xB8, 0xD4, 0xD4))
+    add_run(p2, "از مبانی SQL تا داده‌های مکانی", size=22, color=RGBColor(0xB8, 0xD4, 0xD4))
 
     foot = slide.shapes.add_textbox(Inches(0.8), Inches(6.25), Inches(11.7), Inches(0.9))
     tf = foot.text_frame
@@ -228,7 +228,7 @@ def build():
     prs = Presentation()
     prs.slide_width = SLIDE_W
     prs.slide_height = SLIDE_H
-    TOTAL = 34
+    TOTAL = 28
 
     make_title_slide(prs, 1)
 
@@ -241,7 +241,6 @@ def build():
         s,
         [
             "آشنایی با PostgreSQL و نقش آن در پروژه‌ها",
-            "راه‌اندازی پایگاه‌داده با Docker و Docker Compose",
             "انواع داده، ساخت جدول، CRUD و فیلتر",
             "روابط جداول، JOIN، تجمیع، CTE و تراکنش",
             "PostGIS: هندسه، SRID و جدول مکانی",
@@ -252,7 +251,7 @@ def build():
     )
     add_footer(s, 2, TOTAL)
 
-    make_section(prs, "۱", "مقدمات و راه‌اندازی", "PostgreSQL روی Docker در چند دقیقه")
+    make_section(prs, "۱", "مقدمات", "آشنایی با PostgreSQL")
 
     # What is PG
     content_slide(
@@ -263,136 +262,9 @@ def build():
             "پشتیبانی عالی از SQL استاندارد و قابلیت‌های پیشرفته",
             "قابل توسعه با افزونه‌هایی مثل PostGIS برای داده‌های مکانی",
             "مناسب برای اپلیکیشن‌های وب، داده مکانی و سیستم‌های سازمانی",
-            {"text": "در این دوره: تمرکز روی SQL کاربردی + راه‌اندازی عملی", "bold": True},
+            {"text": "در این دوره: تمرکز روی SQL کاربردی و داده مکانی", "bold": True},
         ],
         page=4,
-        total=TOTAL,
-    )
-
-    # Docker why
-    content_slide(
-        prs,
-        "چرا Docker برای PostgreSQL؟",
-        [
-            "نصب سریع و یکسان روی ویندوز، مک و لینوکس",
-            "جداسازی محیط توسعه از سیستم اصلی",
-            "امکان پاک‌سازی و شروع مجدد بدون دردسر",
-            "نسخه مشخص دیتابیس برای کل تیم",
-            "در این پروژه: ایمیج postgis/postgis (PostgreSQL + PostGIS)",
-        ],
-        page=5,
-        total=TOTAL,
-    )
-
-    # Docker prerequisites
-    content_slide(
-        prs,
-        "پیش‌نیاز راه‌اندازی",
-        [
-            "نصب Docker Desktop و اطمینان از روشن بودن آن",
-            "داشتن فایل docker-compose.yml در ریشه پروژه",
-            "پورت ۵۴۳۲ روی سیستم آزاد باشد",
-            "اختیاری: کلاینت‌هایی مثل psql، DBeaver یا pgAdmin",
-        ],
-        page=6,
-        total=TOTAL,
-    )
-
-    # docker-compose explained
-    s = prs.slides.add_slide(prs.slide_layouts[6])
-    add_bg(s, LIGHT)
-    add_top_bar(s)
-    add_title_box(s, "ساختار docker-compose.yml", "سرویس اصلی: postgres")
-    add_bullets(
-        s,
-        [
-            "image: postgis/postgis:15-3.3",
-            "کاربر / رمز / دیتابیس: geouser / geopass / geodb",
-            "پورت: 5432:5432",
-            "Volume برای ماندگاری داده + اسکریپت‌های init",
-        ],
-        top=1.45,
-        height=2.2,
-        size=17,
-    )
-    add_code_box(
-        s,
-        """services:
-  postgres:
-    image: postgis/postgis:15-3.3
-    container_name: geo-postgres
-    environment:
-      POSTGRES_USER: geouser
-      POSTGRES_PASSWORD: geopass
-      POSTGRES_DB: geodb
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./init-scripts:/docker-entrypoint-initdb.d""",
-        top=3.6,
-        height=3.1,
-        size=12,
-    )
-    add_footer(s, 7, 24)
-
-    # Start commands
-    content_slide(
-        prs,
-        "راه‌اندازی دیتابیس با Docker",
-        [
-            "در ریشه پروژه این دستورات را اجرا کنید:",
-            "docker compose up -d   ← اجرای پس‌زمینه",
-            "docker compose ps     ← بررسی وضعیت کانتینر",
-            "باید geo-postgres در حالت running باشد",
-        ],
-        code="""# شروع سرویس
-docker compose up -d
-
-# وضعیت
-docker compose ps
-
-# لاگ‌ها (در صورت مشکل)
-docker compose logs postgres""",
-        page=8,
-        total=TOTAL,
-        code_top=3.5,
-    )
-
-    # Connect
-    content_slide(
-        prs,
-        "اتصال به پایگاه‌داده",
-        [
-            "Host: localhost   |   Port: 5432",
-            "Database: geodb   |   User: geouser   |   Password: geopass",
-            "روش سریع با psql داخل کانتینر:",
-        ],
-        code="""docker exec -it geo-postgres psql -U geouser -d geodb
-
--- داخل psql:
-SELECT version();
-SELECT PostGIS_Version();
-\\dt
-\\q""",
-        page=9,
-        total=TOTAL,
-        code_top=3.3,
-    )
-
-    # Useful docker cmds
-    content_slide(
-        prs,
-        "دستورات مفید Docker",
-        [
-            "توقف: docker compose stop",
-            "شروع مجدد: docker compose start",
-            "توقف و حذف کانتینر (داده در volume می‌ماند): docker compose down",
-            "پاک‌سازی کامل داده: docker compose down -v",
-            "اجرای pgAdmin اختیاری: docker compose --profile tools up -d",
-            "آدرس pgAdmin: http://localhost:5050  (admin@example.com / admin)",
-        ],
-        page=10,
         total=TOTAL,
     )
 
@@ -808,7 +680,6 @@ JOIN delivery_zones dz
     set_rtl_paragraph(p, PP_ALIGN.CENTER)
     add_run(p, "جمع‌بندی", size=36, bold=True, color=WHITE)
     for line in [
-        "Docker Compose دیتابیس PostgreSQL/PostGIS را سریع بالا می‌آورد",
         "SQL رابطه‌ای پایه کار با داده است",
         "JOIN، تجمیع و CTE برای تحلیل چندجدولی",
         "PostGIS نقطه، خط و محدوده را قابل کوئری می‌کند",
@@ -820,7 +691,9 @@ JOIN delivery_zones dz
         set_rtl_paragraph(p2, PP_ALIGN.CENTER)
         add_run(p2, line, size=17, color=RGBColor(0xC8, 0xDE, 0xDE))
 
-    out = r"d:\geo\presentations\SQL-PostgreSQL-Persian.pptx"
+    import os
+
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "SQL-PostgreSQL-Persian.pptx")
     prs.save(out)
     print(out)
     print(f"slides: {len(prs.slides)}")

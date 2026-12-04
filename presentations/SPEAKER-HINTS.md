@@ -7,24 +7,12 @@ Pace: ~50–60 minutes. Concept slides ≈ 45s · code slides ≈ 75–90s.
 
 ## Opening
 
-**Title** — Practical path: lab DB → SQL → spatial SQL → Inquiry query.  
-**Agenda** — Four parts. Tell them the finish line is understanding Inquiry’s SQL.
+**Title** — Practical path: SQL → spatial SQL → Inquiry query.  
+**Agenda** — Three parts. Tell them the finish line is understanding Inquiry’s SQL.
 
 ---
 
-## Part 01 — Docker
-
-| Slide | Say |
-|---|---|
-| Why Docker? | Same PostGIS stack for everyone; easy reset. |
-| Start the database | Show `up -d`, credentials on screen, people write them down. |
-| Connect with psql | Live: `version()` + `PostGIS_Version()` if Docker is up. |
-
-**Bridge:** “DB is ready — SQL next, one topic at a time.”
-
----
-
-## Part 02 — SQL toolkit
+## Part 01 — SQL toolkit
 
 | Slide | Say |
 |---|---|
@@ -47,7 +35,7 @@ Pace: ~50–60 minutes. Concept slides ≈ 45s · code slides ≈ 75–90s.
 
 ---
 
-## Part 03 — PostGIS
+## Part 02 — PostGIS
 
 | Slide | Say |
 |---|---|
@@ -60,7 +48,7 @@ Pace: ~50–60 minutes. Concept slides ≈ 45s · code slides ≈ 75–90s.
 
 ---
 
-## Part 04 — Geobox & Inquiry (climax)
+## Part 03 — Geobox & Inquiry (climax)
 
 Stay generic — no app repo names.
 
@@ -91,7 +79,7 @@ wells that fall inside AOI (geom unchanged)
 
 ## Closing
 
-Four beats: Docker → SQL → PostGIS → Inquiry = INTERSECTS + `layer.geom`.  
+Three beats: SQL → PostGIS → Inquiry = INTERSECTS + `layer.geom`.  
 Open Q&A.
 
 ### If asked “is Inquiry the same as Intersect tool?”
@@ -105,8 +93,8 @@ Different purpose.
 
 | Block | Minutes |
 |---|---|
-| Open + Docker | 6 |
-| SQL toolkit | 18 |
+| Open | 3 |
+| SQL toolkit | 20 |
 | PostGIS | 8 |
 | Geobox + Inquiry | 15 |
 | Q&A | 5+ |

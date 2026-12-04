@@ -304,8 +304,8 @@ class ThemeDeck:
         p3.space_before = Pt(14)
         run(
             p3,
-            "از راه‌اندازی Docker تا استعلام مکانی دارایی‌های نفت و گاز" if self.fa
-            else "From Docker setup to spatial inquiry of oil & gas assets",
+            "از SQL تا استعلام مکانی دارایی‌های نفت و گاز" if self.fa
+            else "From SQL to spatial inquiry of oil & gas assets",
             size=16,
             color=RGBColor(0xB5, 0xC5, 0xD4),
             font=self.font,
@@ -315,8 +315,8 @@ class ThemeDeck:
         self._align(p)
         run(
             p,
-            "Docker  →  SQL  →  PostGIS  →  Inquiry" if not self.fa
-            else "Docker  →  SQL  →  PostGIS  →  استعلام مکانی",
+            "SQL  →  PostGIS  →  Inquiry" if not self.fa
+            else "SQL  →  PostGIS  →  استعلام مکانی",
             size=14,
             color=GOLD_SOFT,
             font=self.font,
@@ -389,20 +389,18 @@ class ThemeDeck:
         )
         if self.fa:
             items = [
-                (1, "راه‌اندازی Docker", "PostgreSQL + PostGIS یکسان برای همه"),
-                (2, "جعبه ابزار SQL", "خواندن، نوشتن، JOIN، تجمیع — هر دستور یک اسلاید"),
-                (3, "PostGIS", "فاصله، نزدیکی، داخل محدوده"),
-                (4, "استعلام Geobox", "executeQuery و SQL استعلام"),
+                (1, "جعبه ابزار SQL", "خواندن، نوشتن، JOIN، تجمیع — هر دستور یک اسلاید"),
+                (2, "PostGIS", "فاصله، نزدیکی، داخل محدوده"),
+                (3, "استعلام Geobox", "executeQuery و SQL استعلام"),
             ]
-            pos = [(6.8, 1.85), (0.7, 1.85), (6.8, 4.35), (0.7, 4.35)]
+            pos = [(6.8, 2.1), (0.7, 2.1), (3.75, 4.45)]
         else:
             items = [
-                (1, "Docker setup", "Same Postgres + PostGIS for everyone"),
-                (2, "SQL toolkit", "Read, write, join, aggregate — one slide each"),
-                (3, "PostGIS", "Distance, nearby, containment"),
-                (4, "Geobox Inquiry", "executeQuery + Inquiry SQL"),
+                (1, "SQL toolkit", "Read, write, join, aggregate — one slide each"),
+                (2, "PostGIS", "Distance, nearby, containment"),
+                (3, "Geobox Inquiry", "executeQuery + Inquiry SQL"),
             ]
-            pos = [(0.7, 1.85), (6.8, 1.85), (0.7, 4.35), (6.8, 4.35)]
+            pos = [(0.7, 2.1), (6.8, 2.1), (3.75, 4.45)]
         for (n, t, b), (x, y) in zip(items, pos):
             self.card(s, x, y, 5.8, 2.15, t, b, number=n)
         self._pending.append((s, page))
@@ -425,7 +423,6 @@ class ThemeDeck:
         run(p1, "جمع‌بندی" if self.fa else "Takeaways", size=34, bold=True, color=WHITE, font=self.title_font)
         lines_fa = [
             "",
-            "Docker محیط یکسان Postgres + PostGIS می‌سازد",
             "هر دستور SQL یک ایده واضح با مثال نفت و گاز دارد",
             "PostGIS: فاصله، نزدیکی، داخل، بافر",
             "استعلام = JOIN با INTERSECTS از طریق executeQuery — لایه.geom حفظ شود",
@@ -434,7 +431,6 @@ class ThemeDeck:
         ]
         lines_en = [
             "",
-            "Docker gives a repeatable Postgres + PostGIS lab",
             "Each SQL instruction is one clear idea with oil-field examples",
             "PostGIS: distance, nearby, inside, buffer",
             "Inquiry = INTERSECTS join via executeQuery — keep layer.geom",
@@ -464,55 +460,8 @@ class ThemeDeck:
 # ---------------------------------------------------------------------------
 
 def content_en(d: ThemeDeck):
-    # ---- Part 01 Docker ----
-    d.section("01", "Docker setup", "Get the NISOC lab database running the same way on every machine.")
-
-    d.slide(
-        "Why Docker for NISOC training?",
-        [
-            "Same Postgres + PostGIS version for every engineer",
-            "No local install conflicts across laptops",
-            "Reset the lab with one command after each practice",
-        ],
-        kicker="Environment",
-        desc="A shared container image removes “works on my machine” friction so the class can focus on SQL and spatial queries.",
-        size=17,
-    )
-    d.slide(
-        "Start the database",
-        [
-            "Image: postgis/postgis:15-3.3",
-            "DB geodb · user geouser · password geopass · port 5432",
-        ],
-        kicker="docker compose",
-        desc="From the project root, bring the stack up in the background and confirm the container is healthy.",
-        code="""docker compose up -d
-docker compose ps
-
-# Connection
-# host: localhost  port: 5432
-# database: geodb  user: geouser  password: geopass""",
-        code_size=14,
-    )
-    d.slide(
-        "Connect with psql",
-        [
-            "Open a shell inside the container",
-            "Confirm PostgreSQL and PostGIS versions before any lesson SQL",
-        ],
-        kicker="Check",
-        desc="psql is the fastest way to prove the lab is ready: version strings and an empty table list.",
-        code="""docker exec -it geo-postgres psql -U geouser -d geodb
-
-SELECT version();
-SELECT PostGIS_Version();
-\\dt
-\\q""",
-        code_size=14,
-    )
-
     # ---- Part 02 SQL ----
-    d.section("02", "SQL toolkit", "One clear idea per slide — oil-field friendly examples for every instruction.")
+    d.section("01", "SQL toolkit", "One clear idea per slide — oil-field friendly examples for every instruction.")
 
     d.cards2(
         "Common data types",
@@ -1209,7 +1158,7 @@ FROM wells WHERE field_name = 'Ahvaz';""",
     )
 
     # ---- Part 04 Geobox ----
-    d.section("04", "Geobox & Inquiry", "executeQuery and the Inquiry tool SQL — PostGIS patterns bound to map layers.")
+    d.section("03", "Geobox & Inquiry", "executeQuery and the Inquiry tool SQL — PostGIS patterns bound to map layers.")
 
     d.slide(
         "executeQuery — the contract",

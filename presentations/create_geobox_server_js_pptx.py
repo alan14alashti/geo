@@ -2,7 +2,7 @@
 """NISOC-branded Geobox Server JS SDK deck (English).
 
 Same visual system as NISOC-SQL-PostgreSQL-EN.pptx.
-Topic: get vector by UUID → edit feature → delete feature.
+Topic: Geobox.Server — get vector by UUID → edit feature → delete feature.
 Companion code: presentations/geobox-server-js/index.js (node index.js).
 """
 
@@ -395,8 +395,8 @@ class ThemeDeck:
             else "Four parts — from SDK overview to one Node script.",
         )
         items = [
-            (1, "SDK overview", "What the Geobox API is and where it sits"),
-            (2, "Install & Auth", "Node + Bearer accessToken"),
+            (1, "SDK overview", "What geobox.js is and where it sits"),
+            (2, "Install & Server", "Geobox.Server + accessToken"),
             (3, "Feature flow", "Get layer → edit → delete"),
             (4, "Runnable file", "node index.js"),
         ]
@@ -451,18 +451,18 @@ class ThemeDeck:
         run(p1, "جمع‌بندی" if self.fa else "Takeaways", size=34, bold=True, color=WHITE, font=self.title_font)
         lines_en = [
             "",
-            "Hardcode origin + accessToken in index.js",
-            "GET /v1/vectorLayers/{uuid} loads an existing portal layer",
-            "Edit with PUT · delete with DELETE on /features/{id}",
+            "Hardcode Geobox.Server + accessToken in index.js",
+            "getVectorLayer(uuid) loads an existing portal layer",
+            "Edit with updateFeatureProps · delete with deleteFeature",
             "Run: cd presentations/geobox-server-js && node index.js",
             "",
             "Questions?",
         ]
         lines_fa = [
             "",
-            "origin و accessToken را در index.js هاردکد کنید",
-            "GET /v1/vectorLayers/{uuid} لایه موجود پورتال را می‌گیرد",
-            "ویرایش با PUT · حذف با DELETE روی /features/{id}",
+            "Geobox.Server و accessToken را در index.js هاردکد کنید",
+            "getVectorLayer(uuid) لایه موجود پورتال را می‌گیرد",
+            "ویرایش با updateFeatureProps · حذف با deleteFeature",
             "اجرا: cd presentations/geobox-server-js && node index.js",
             "",
             "پرسش و پاسخ",
@@ -490,13 +490,13 @@ def content_en(d: ThemeDeck):
     d.section(
         "01",
         "SDK overview",
-        "Geobox REST API — vectors and feature editing for this lesson.",
+        "geobox.js talks to Geobox Server — vectors and feature editing for this lesson.",
     )
     d.slide(
         "What is Geobox Web API?",
         [
-            "REST under https://api.geobox.ir/v1 (same as geobox.min.js)",
-            "Call it from Node with fetch — no npm packages required",
+            "JavaScript library: geobox.min.js (no hard dependency on other libs)",
+            "Same Geobox.Server object used by geobox-client’s geoboxServer store",
             "This lesson: load a vector layer and edit / delete its features",
         ],
         kicker="Introduction",
@@ -511,36 +511,36 @@ def content_en(d: ThemeDeck):
             "Vector layers already published in portal",
             "Portal token / API key auth",
         ],
-        "This lesson",
+        "Client code",
         [
-            "One file: index.js",
-            "Run with: node index.js",
-            "Hardcoded origin + Bearer token",
+            "Geobox.Server — JS SDK over that API",
+            "geobox-client: geoboxServer store",
+            "This lesson: node index.js",
         ],
         kicker="Architecture",
-        desc="Same HTTP endpoints the browser SDK uses under the hood.",
+        desc="Training scripts and geobox-client share the same Server object pattern.",
     )
     d.slide(
-        "API surface for this course",
+        "SDK surface for this course",
         [
-            "Vectors — GET /v1/vectorLayers/{uuid}",
-            "Features — GET /features, PUT /features/{id}, DELETE /features/{id}",
-            "Auth — Authorization: Bearer <accessToken>",
+            "Vectors — getVectorLayer",
+            "Features — getFeatures, updateFeatureProps, deleteFeature",
+            "Auth — accessToken on Geobox.Server",
         ],
-        kicker="Endpoints",
+        kicker="Modules",
         size=16,
     )
 
     # ---- Part 02 Install ----
     d.section(
         "02",
-        "Install & Auth",
-        "Node 18+ with built-in fetch — hardcode origin and accessToken.",
+        "Install & Server",
+        "Load geobox.min.js and hardcode Geobox.Server — same as geoboxServer store.",
     )
     d.slide(
         "Run with Node",
         [
-            "No npm install — uses global fetch",
+            "No npm install — Node 18+ fetch + local geobox.min.js",
             "Working directory: presentations/geobox-server-js",
         ],
         kicker="Setup",
@@ -550,17 +550,18 @@ node index.js""",
         code_size=16,
     )
     d.slide(
-        "Hardcoded auth",
+        "Hardcoded Geobox.Server",
         [
-            "No config.js — put origin + accessToken at the top of index.js",
+            "No config.js — put origin + accessToken in the script",
+            "Same pattern as geobox-client geoboxServer store",
             "Refresh the token when it expires",
         ],
         kicker="Auth",
-        desc="Same Bearer header is reused for get layer, edit, and delete.",
-        code="""const ORIGIN = 'https://api.geobox.ir';
-const ACCESS_TOKEN = '<your access token here>';
-const LAYER_UUID = '<vector-layer-uuid>';
-const API = `${ORIGIN}/v1`;""",
+        desc="Same Server instance is reused for get layer, edit, and delete.",
+        code="""const server = new Geobox.Server({
+  origin: 'https://api.geobox.ir'
+});
+server.accessToken = '<your access token here>';""",
         code_size=14,
     )
 
@@ -576,59 +577,65 @@ const API = `${ORIGIN}/v1`;""",
         "Step 1 — Get vector layer by UUID",
         [
             "Copy the layer uuid from the Geobox portal",
-            "Maps to SDK getVectorLayer(uuid)",
+            "server.getVectorLayer(uuid) — same as geoboxServer store",
         ],
-        kicker="GET vectorLayers",
+        kicker="getVectorLayer",
         desc="Docs: Vectors → getVectorLayer",
-        code="""const layer = await request(
-  'GET', `/vectorLayers/${LAYER_UUID}`
-);
-console.log(layer.uuid, layer.name);""",
+        code="""const LAYER_UUID = '<vector-layer-uuid>';
+
+const vectorLayer =
+  await server.getVectorLayer(LAYER_UUID);""",
         code_size=14,
     )
     d.slide(
         "Step 2 — List features",
         [
-            "f=json returns a FeatureCollection",
+            "getFeatures returns GeoJSON (or a wrapper with .features)",
             "Use the first feature id for edit / delete demos",
         ],
-        kicker="GET features",
-        code="""const qs = new URLSearchParams({
-  f: 'json', out_srid: '4326', limit: '10'
+        kicker="getFeatures",
+        code="""const collection = await vectorLayer.getFeatures({
+  f: 'json',
+  out_srid: 4326,
+  limit: 10
 });
-const collection = await request(
-  'GET', `/vectorLayers/${LAYER_UUID}/features?${qs}`
-);
-const featureId = collection.features[0].id;""",
+const features = collection.features || collection.data.features;
+const featureId = features[0].id;""",
         code_size=13,
     )
     d.slide(
         "Step 3 — Edit a feature",
         [
-            "PUT a GeoJSON Feature with properties (and optional geometry)",
-            "Same as SDK updateFeatureProps / updateFeature",
+            "updateFeatureProps — attributes only",
+            "updateFeature — full GeoJSON replace",
+            "updateFeatureGeometry — geometry only",
         ],
-        kicker="PUT features/{id}",
-        desc="Server-side attribute update.",
-        code="""await request(
-  'PUT',
-  `/vectorLayers/${LAYER_UUID}/features/${featureId}`,
-  { type: 'Feature', properties: { name: 'Edited name' } }
-);""",
-        code_size=13,
+        kicker="updateFeatureProps",
+        desc="Server-side edits on the vector layer object.",
+        code="""await vectorLayer.updateFeatureProps(featureId, {
+  name: 'Edited name'
+});
+
+// or full feature:
+// await vectorLayer.updateFeature(featureId, {
+//   type: 'Feature',
+//   geometry: { type: 'Point', coordinates: [51.41, 35.70] },
+//   properties: { name: 'Edited name' }
+// });""",
+        code_size=12,
     )
     d.slide(
         "Step 4 — Delete a feature",
         [
-            "DELETE returns 204 / empty body on success",
-            "Same as SDK deleteFeature(id)",
+            "deleteFeature(id) — null/empty message means success",
+            "deleteFeatures([id, id]) for batch delete",
         ],
-        kicker="DELETE features/{id}",
-        code="""await request(
-  'DELETE',
-  `/vectorLayers/${LAYER_UUID}/features/${featureId}`
-);
-console.log('deleted', featureId);""",
+        kicker="deleteFeature",
+        code="""const result = await vectorLayer.deleteFeature(featureId);
+if (result) throw new Error(result);
+
+// batch:
+// await vectorLayer.deleteFeatures([10, 20]);""",
         code_size=14,
     )
     d.slide(
@@ -638,12 +645,12 @@ console.log('deleted', featureId);""",
         ],
         kicker="Putting it together",
         desc="Get layer → edit props → delete — no upload or publish.",
-        code="""const layer = await getVectorLayer(LAYER_UUID);
-const { features } = await getFeatures(LAYER_UUID);
+        code="""const layer = await server.getVectorLayer(LAYER_UUID);
+const { features } = await layer.getFeatures({ f: 'json', limit: 10 });
 const id = features[0].id;
 
-await updateFeatureProps(LAYER_UUID, id, { name: 'Edited' });
-await deleteFeature(LAYER_UUID, id);""",
+await layer.updateFeatureProps(id, { name: 'Edited' });
+await layer.deleteFeature(id);""",
         code_size=13,
     )
 
@@ -651,42 +658,34 @@ await deleteFeature(LAYER_UUID, id);""",
     d.section(
         "04",
         "Runnable file",
-        "Everything lives in one file: presentations/geobox-server-js/index.js.",
+        "Everything lives in presentations/geobox-server-js/index.js.",
     )
     d.cards2(
         "Folder layout",
         "Entry",
         [
             "index.js — run with node index.js",
+            "geobox.min.js — Geobox.Server SDK",
             "README.md — how to run & regenerate deck",
         ],
-        "What index.js does",
+        "SDK calls used",
         [
-            "Auth helper (Bearer fetch)",
-            "getVectorLayer",
-            "getFeatures → update → delete",
+            "new Geobox.Server({ origin })",
+            "server.getVectorLayer(uuid)",
+            "updateFeatureProps / deleteFeature",
         ],
         kicker="presentations/geobox-server-js",
-        desc="Combined former flow/*.js steps into a single Node script.",
+        desc="Same Server object pattern as geobox-client geoboxServer store.",
     )
     d.slide(
-        "request() helper",
+        "How this maps to geobox-client",
         [
-            "One fetch wrapper for GET / PUT / DELETE",
-            "Sets Authorization Bearer and JSON Content-Type",
+            "geoboxServer store — owns the shared Geobox.Server instance",
+            "map store — holds geoboxgl.Map when you need the map UI",
+            "Feature actions call the same updateFeature / deleteFeature APIs",
         ],
-        kicker="Shared helper",
-        code="""async function request(method, path, body) {
-  const headers = { Authorization: `Bearer ${ACCESS_TOKEN}` };
-  const opts = { method, headers };
-  if (body !== undefined) {
-    headers['Content-Type'] = 'application/json';
-    opts.body = JSON.stringify(body);
-  }
-  const res = await fetch(`${API}${path}`, opts);
-  // … parse JSON / throw on !ok
-}""",
-        code_size=12,
+        kicker="Client patterns",
+        size=16,
     )
     d.slide(
         "Reference links",

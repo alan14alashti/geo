@@ -1,130 +1,42 @@
 /**
- * Complete GeoJSON lifecycle with Geobox Server JS SDK
+ * Complete flow — get vector layer by UUID → edit feature → delete feature
  *
- * Upload → Publish as vector layer → Edit feature → Delete feature
+ * Requires geobox.min.js (Geobox.Server).
+ * Hardcoded token + layer uuid — refresh token when expired.
  *
- * Mirrors the pattern used in geobox-client (geoboxServer layer + map store)
- * and the nisoc-minimap demos in this repo.
- *
- * Docs category:
- *   https://en.geobox.ir/developers/docs-category/geobox-api-for-javascript/
- *
- * HTML shell (CDN):
- *   <script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
- *   <script src="https://api.geobox.ir/libs/geobox-gl/geobox-gl.min.js"></script>
+ * Docs: https://en.geobox.ir/developers/docs-category/geobox-api-for-javascript/
  */
+(async function () {
+  const LAYER_UUID = "4f9f3e4b-4dc1-469b-83ab-00ae00f02581"; // replace with your layer uuid
 
-import { createServer, openMap } from "./01-setup-server.js";
-import { uploadGeoJson } from "./02-upload-geojson.js";
-import { publishGeoJsonAsVectorLayer } from "./03-publish-vector-layer.js";
-import { listFeatures, editFeatureProps } from "./04-edit-feature.js";
-import { deleteFeature } from "./05-delete-feature.js";
+  const server = new Geobox.Server({ origin: "https://api.geobox.ir" });
+  server.accessToken =
+    "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOjE3MywiaWF0IjoxNzk2MjAxMjU2LCJuYmYiOjE3OTYyMDEyNTYsImp0aSI6IjQ5MDM4ZWJkLWY2NjUtNGUzNC1hNDJmLTE5NWYxM2ZhYjUyMyIsImV4cCI6MTc5NjI4NzY1NiwidHlwZSI6ImFjY2VzcyIsImZyZXNoIjp0cnVlLCJob3N0IjoiMTg1LjIxNS4yMzIuMTkxIiwiYWdlbnQiOiJQQywgV2luZG93cyAxMCwgQ2hyb21lIDE1OC4wLjAifQ.R77-jfmwtcTc_r-Z-4neDMFBC5frcxBtq4dNwRgehY0FJ4iaLIiStmybF1g72tucXKyH9w6L5Z1HkNV91qn6pFaDVomI_8n3J7HWeu9hNaC6_NPboq1ebWOt8jpcLB-lQKM6IjRAZEZrG8L_xxNhupCLR63K6EwcNGeBoi--dIgFj9FynONmh-z0Ekeq5Rw6ovPxxHFFE23sPCepvwvVCo2GraHhxa7vt4g9IrmQ2PcWuybXK0hIjcL3WlyVjekoOxbB8Wkb1qjiE71UZyVYRTpmDhC_olpYHRk9Svk5dLUidqW6TQgjX222jbpUcUn8k1f0pJ4srhvLT2Hxpd0PDA";
 
-const CONFIG = {
-  origin: "https://api.geobox.ir",
-  accessToken: "<your access token here>",
-  userId: 0,
-  // optional: add published layer to an existing map
-  mapId: null,
-  mapElementId: "map",
-};
+  // 1) Get vector layer by uuid
+  const vectorLayer =
+    (await server.getVectorLayer?.(LAYER_UUID)) ||
+    (await server.getVector?.(LAYER_UUID));
 
-/**
- * Run the full flow against a File/Blob GeoJSON.
- * @param {File|Blob} geojsonFile
- * @param {object} [overrides]
- */
-export async function runGeoJsonLifecycle(geojsonFile, overrides = {}) {
-  const cfg = { ...CONFIG, ...overrides };
-  const server = createServer(cfg);
-
-  // 1) Upload
-  const uploaded = await uploadGeoJson(server, geojsonFile, cfg.userId);
-  console.log("1. uploaded", uploaded.uuid);
-
-  // 2) Publish as vector layer
-  const layerName = `cities_${Date.now()}`;
-  const { layerUuid, vectorLayer } = await publishGeoJsonAsVectorLayer(
-    server,
-    uploaded.uuid,
-    {
-      layerName,
-      geomType: "POINT",
-      inputSrid: 4326,
-      inputLayer: "cities",
-      userId: cfg.userId,
-    }
-  );
-  console.log("2. published vector layer", layerUuid);
-
-  // Optional: show on map (geobox-client map store style)
-  let map = null;
-  if (cfg.mapId && window.geoboxgl?.Map) {
-    map = await openMap(server, cfg.mapElementId, cfg.mapId, cfg.userId);
-    await map.addVectorLayer(vectorLayer, {
-      type: "circle",
-      paint: { "circle-color": "#c49212", "circle-radius": 6 },
-      selection_color: "#0e1f35",
-    });
-  }
-
-  // 3) Edit first feature
-  const collection = await listFeatures(vectorLayer, { limit: 10 });
+  // 2) Read features and edit the first one
+  const collection = await vectorLayer.getFeatures({
+    f: "json",
+    out_srid: 4326,
+    limit: 10,
+  });
   const features = collection?.features || collection?.data?.features || [];
   if (!features.length) {
-    throw new Error("Published layer has no features to edit");
+    throw new Error("Layer has no features to edit");
   }
 
   const featureId = features[0].id ?? features[0].properties?.id;
-  const edited = await editFeatureProps(vectorLayer, featureId, {
-    name: `${features[0].properties?.name || "City"} (edited)`,
-    population: Number(features[0].properties?.population || 0) + 1,
+  await vectorLayer.updateFeatureProps(featureId, {
+    name: `${features[0].properties?.name || "Feature"} (edited)`,
   });
-  console.log("3. edited feature", featureId, edited);
+  console.log("edited", featureId);
 
-  // 4) Delete the same feature (demo cleanup — comment out to keep it)
-  await deleteFeature(vectorLayer, featureId);
-  console.log("4. deleted feature", featureId);
-
-  return {
-    fileUuid: uploaded.uuid,
-    layerUuid,
-    editedFeatureId: featureId,
-    map,
-    vectorLayer,
-  };
-}
-
-/**
- * Browser entry: wire a file input + Run button.
- *
- * <input id="geojson" type="file" accept=".geojson,application/geo+json,application/json" />
- * <button id="run">Run lifecycle</button>
- */
-export function bindDemoUi() {
-  const input = document.getElementById("geojson");
-  const button = document.getElementById("run");
-  if (!input || !button) return;
-
-  button.addEventListener("click", async () => {
-    const file = input.files?.[0];
-    if (!file) {
-      alert("Choose a GeoJSON file first (sample-data/cities.geojson)");
-      return;
-    }
-    button.disabled = true;
-    try {
-      const result = await runGeoJsonLifecycle(file);
-      console.log("Lifecycle complete", result);
-      alert(`Done.\nLayer: ${result.layerUuid}\nEdited then deleted feature: ${result.editedFeatureId}`);
-    } catch (err) {
-      console.error(err);
-      alert(err.message || String(err));
-    } finally {
-      button.disabled = false;
-    }
-  });
-}
-
-// Uncomment when loaded as a classic module page:
-// bindDemoUi();
+  // 3) Delete that feature
+  const result = await vectorLayer.deleteFeature(featureId);
+  if (result) throw new Error(String(result));
+  console.log("deleted", featureId);
+})();

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""NISOC-branded MapLibre GL map + controls deck (English).
+"""NISOC-branded Geobox GL map + controls deck (English).
 
 Same ThemeDeck visual system as NISOC-SQL-PostgreSQL-EN.pptx.
 Companion demo: presentations/nisoc-maplibre-controls/
+(Uses geobox-gl.js / geobox-gl.css like nisoc-nearest-assets.)
 """
 
 from pathlib import Path
@@ -105,7 +106,7 @@ class ThemeDeck:
             MSO_SHAPE.RECTANGLE, Inches(0.7), Inches(6.95), Inches(11.9), Inches(0.015)
         )
         fill(rule, LINE)
-        label = "NISOC  |  MapLibre GL  ·  Map + controls"
+        label = "NISOC  |  Geobox GL  ·  Map + controls"
         box = slide.shapes.add_textbox(Inches(0.7), Inches(7.05), Inches(9.5), Inches(0.3))
         p = box.text_frame.paragraphs[0]
         self._align(p)
@@ -286,13 +287,13 @@ class ThemeDeck:
         p2 = tf.add_paragraph()
         self._align(p2)
         p2.space_before = Pt(10)
-        run(p2, "MapLibre GL\nMap & Controls", size=32, bold=True, color=WHITE, font=self.title_font)
+        run(p2, "Geobox GL\nMap & Controls", size=32, bold=True, color=WHITE, font=self.title_font)
         p3 = tf.add_paragraph()
         self._align(p3)
         p3.space_before = Pt(14)
         run(
             p3,
-            "A simple full-page map with hardcoded MapLibre controls at init",
+            "A simple full-page Geobox GL map with hardcoded controls at init",
             size=16,
             color=RGBColor(0xB5, 0xC5, 0xD4),
             font=self.font,
@@ -302,7 +303,7 @@ class ThemeDeck:
         self._align(p)
         run(
             p,
-            "maplibre-gl.css  →  maplibre-gl.js  →  Map  →  hardcoded addControl",
+            "geobox.min.js  →  geobox-gl.js  →  Map(controls)  →  openMap",
             size=13,
             color=GOLD_SOFT,
             font=FONT_CODE,
@@ -310,7 +311,7 @@ class ThemeDeck:
         foot = s.shapes.add_textbox(Inches(5.2), Inches(6.55), Inches(7.5), Inches(0.35))
         p = foot.text_frame.paragraphs[0]
         self._align(p)
-        run(p, "Operational training course  ·  Geobox / MapLibre", size=12, color=MUTED, font=self.font)
+        run(p, "Operational training course  ·  Geobox GL", size=12, color=MUTED, font=self.font)
 
     def section(self, num, title, blurb):
         s = self.prs.slides.add_slide(self.prs.slide_layouts[6])
@@ -367,12 +368,12 @@ class ThemeDeck:
             s,
             "Agenda",
             "NISOC training",
-            "Three parts — from MapLibre assets to a runnable controls demo.",
+            "Three parts — from Geobox GL assets to a hardcoded controls demo.",
         )
         items = [
-            (1, "MapLibre basics", "What MapLibre GL is and why NISOC uses it"),
-            (2, "Load a map", "HTML shell, style, center, zoom"),
-            (3, "Controls", "Navigation · Scale · Fullscreen · Geolocate"),
+            (1, "Geobox GL basics", "Same SDK as nearest-assets / minimap"),
+            (2, "Load a map", "Server, Map, openMap"),
+            (3, "Controls", "Hardcoded controls[] at Map init"),
         ]
         pos = [(0.7, 2.1), (6.8, 2.1), (3.75, 4.45)]
         for (n, t, b), (x, y) in zip(items, pos):
@@ -397,11 +398,11 @@ class ThemeDeck:
         run(p1, "Takeaways", size=34, bold=True, color=WHITE, font=self.title_font)
         for line in (
             "",
-            "maplibre-gl.css + maplibre-gl.js are enough to draw a map",
-            "new maplibregl.Map({ container, style, center, zoom })",
-            "Hardcode true/false in config — addControl only for enabled controls",
+            "Use geobox-gl.js + geobox-gl.css (same files as nearest-assets)",
+            "Geobox.Server + geoboxgl.Map + openMap load a saved portal map",
+            "Pass controls: [...] into the Map constructor — edit the list in config",
             "Demo folder: presentations/nisoc-maplibre-controls/",
-            "Next: Geobox GL Inquiry mini-apps (panel + map + server)",
+            "Next: Inquiry / nearest-assets mini-apps reuse this Map shell",
             "",
             "Questions?",
         ):
@@ -426,46 +427,46 @@ def content_en(d: ThemeDeck):
     # ---- Part 01 ----
     d.section(
         "01",
-        "MapLibre basics",
-        "Open-source WebGL maps — the engine under Geobox GL and many NISOC demos.",
+        "Geobox GL basics",
+        "Same map SDK as nisoc-nearest-assets and nisoc-minimap.",
     )
     d.slide(
-        "What is MapLibre GL JS?",
+        "What is Geobox GL?",
         [
-            "Browser library for interactive vector / raster maps",
-            "Fork of Mapbox GL JS — open license (BSD)",
-            "Geobox GL builds on MapLibre for NISOC Inquiry UIs",
+            "geobox-gl.js + geobox-gl.css — map UI built on MapLibre",
+            "geobox.min.js — Geobox.Server (auth, getMap, layers)",
+            "NISOC mini-apps share these same vendored files",
         ],
         kicker="Overview",
-        desc="Today we use MapLibre alone — no Geobox token — to learn the map shell and controls.",
+        desc="This lesson: full-page map only — open a portal map and show hardcoded controls.",
         size=16,
     )
     d.cards2(
-        "Two files you need",
-        "Styles",
+        "SDK files (like nearest-assets)",
+        "Styles + map script",
         [
-            "maplibre-gl.css",
-            "Control icons + map canvas layout",
-            "Link it in <head>",
+            "geobox-gl.css",
+            "geobox-gl.js",
+            "Copy from nearest-assets / GL build",
         ],
-        "Script",
+        "Server script",
         [
-            "maplibre-gl.js",
-            "Exposes window.maplibregl",
-            "Map, controls, markers, popups",
+            "geobox.min.js (CDN)",
+            "new Geobox.Server({ origin })",
+            "accessToken from the portal",
         ],
         kicker="Assets",
-        desc="Vendored next to index.html — same idea as geobox-gl.js in nisoc-minimap.",
+        desc="Identical pair used by Inquiry and Nearest Assets demos.",
     )
     d.slide(
         "Simple full-page map",
         [
             "One full-viewport #map — no side panel",
-            "Controls are hardcoded in config.js (true / false)",
-            "app.js adds only the enabled controls at init",
+            "controls: [...] hardcoded in config.js",
+            "Passed into geoboxgl.Map at construction time",
         ],
         kicker="UI shell",
-        desc="presentations/nisoc-maplibre-controls/ is the smallest MapLibre starter for class.",
+        desc="presentations/nisoc-maplibre-controls/ is the smallest Geobox GL starter for class.",
         size=16,
     )
 
@@ -473,59 +474,71 @@ def content_en(d: ThemeDeck):
     d.section(
         "02",
         "Load a map",
-        "HTML shell, style URL, center over the southern oil region, then new Map().",
+        "HTML shell → Server → geoboxgl.Map → openMap(saved map).",
     )
     d.slide(
         "HTML shell",
         [
-            "MapLibre CSS + full-page styles",
-            "Scripts: maplibre-gl.js → config.js → app.js",
+            "Same script order as nearest-assets",
+            "geobox.min.js → geobox-gl.js → config → app",
         ],
         kicker="Markup",
-        code="""<link rel="stylesheet" href="maplibre-gl.css" />
+        code="""<link rel="stylesheet" href="geobox-gl.css" />
 <link rel="stylesheet" href="styles.css" />
-<script src="maplibre-gl.js"></script>
+<script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
+<script src="geobox-gl.js"></script>
 <script src="config.js"></script>
 <div id="map"></div>
 <script src="app.js"></script>""",
-        code_size=13,
+        code_size=12,
     )
     d.slide(
-        "Create the map",
+        "Connect Server + create Map",
         [
-            "container must already exist in the DOM",
-            "style is a MapLibre style JSON URL",
-            "center is [longitude, latitude]",
+            "accessToken authenticates getMap / openMap",
+            "controls array is set on the constructor — not toggled later",
         ],
-        kicker="maplibregl.Map",
-        desc="Default demo centers near Ahvaz / southern oil fields.",
-        code="""const map = new maplibregl.Map({
-  container: 'map',
-  style: 'https://demotiles.maplibre.org/style.json',
-  center: [48.67, 31.32],
-  zoom: 7,
-  attributionControl: false
+        kicker="geoboxgl.Map",
+        desc="Same pattern as nearest-assets init — without Inquiry UI.",
+        code="""const server = new Geobox.Server({ origin: CFG.origin });
+server.accessToken = CFG.accessToken;
+
+const map = new geoboxgl.Map('map', server, CFG.userId, {
+  theme: 'dark',
+  lang: 'en',
+  controls: CFG.controls,
+  settingsControl: false,
+  appearanceControl: false,
 });""",
-        code_size=13,
+        code_size=12,
+    )
+    d.slide(
+        "Open a saved portal map",
+        [
+            "Constructor alone is an empty shell",
+            "getMap + openMap paint basemap and published layers",
+        ],
+        kicker="openMap",
+        code="""const mapObj = await server.getMap(CFG.mapId);
+await map.openMap(mapObj);""",
+        code_size=14,
     )
     d.slide(
         "config.js — hardcode which controls show",
         [
-            "styleUrl · center · zoom",
-            "controls.* true = add at init · false = skip",
+            "origin · mapId · userId · accessToken",
+            "controls: string names Geobox GL understands",
         ],
         kicker="Config",
-        code="""window.MAPLIBRE_CONTROLS_CONFIG = {
-  styleUrl: 'https://demotiles.maplibre.org/style.json',
-  center: [48.67, 31.32],
-  zoom: 7,
-  controls: {
-    navigation: true,
-    scale: true,
-    fullscreen: true,
-    geolocate: true,
-    attribution: true
-  }
+        code="""window.GEOBOX_MAP_CONTROLS_CONFIG = {
+  origin: 'https://api.geobox.ir',
+  mapId: '<uuid>',
+  userId: 173,
+  accessToken: '<token>',
+  controls: [
+    'basemaps', 'legend', 'zoom_controls',
+    'compass', 'scalebar', 'minimap'
+  ]
 };""",
         code_size=12,
     )
@@ -534,103 +547,83 @@ def content_en(d: ThemeDeck):
     d.section(
         "03",
         "Controls",
-        "On map load, addControl only for flags set true in config.",
+        "Edit the controls array — omit a name to hide that tool on the map.",
     )
     d.cards2(
         "Controls in this demo",
-        "Top-right cluster",
+        "Common tools",
         [
-            "NavigationControl — zoom + compass",
-            "FullscreenControl",
-            "GeolocateControl — browser GPS",
+            "basemaps — switch base layers",
+            "legend — layer legend",
+            "zoom_controls — zoom in / out",
         ],
-        "Bottom chrome",
+        "More tools",
         [
-            "ScaleControl — metric bar",
-            "AttributionControl — data credits",
-            "Set false in config to hide any of these",
+            "compass — reset bearing",
+            "scalebar — ground distance",
+            "minimap — overview map",
         ],
-        kicker="map.addControl",
-        desc="One control class per job — enable or disable in config before class.",
+        kicker="controls[]",
+        desc="Same names used in nearest-assets and nisoc-minimap.",
     )
     d.slide(
-        "NavigationControl",
+        "Pass controls at Map init",
         [
-            "Zoom in / out buttons",
-            "Compass resets bearing; pitch visualization optional",
+            "No panel UI — list is fixed until you edit config and reload",
+            "settingsControl / appearanceControl stay false for a clean demo",
         ],
-        kicker="Zoom & compass",
-        code="""if (flags.navigation !== false) {
-  map.addControl(
-    new maplibregl.NavigationControl({
-      visualizePitch: true,
-      showCompass: true,
-      showZoom: true
-    }),
-    'top-right'
-  );
-}""",
-        code_size=12,
-    )
-    d.slide(
-        "ScaleControl",
-        [
-            "Shows ground distance for the current zoom",
-            "Use metric for NISOC field work",
-        ],
-        kicker="Scale bar",
-        code="""if (flags.scale !== false) {
-  map.addControl(
-    new maplibregl.ScaleControl({
-      maxWidth: 120,
-      unit: 'metric'
-    }),
-    'bottom-left'
-  );
-}""",
-        code_size=13,
-    )
-    d.slide(
-        "Fullscreen + Geolocate",
-        [
-            "Fullscreen expands the map canvas",
-            "Geolocate uses the browser location API (HTTPS / permission)",
-        ],
-        kicker="More controls",
-        code="""if (flags.fullscreen !== false) {
-  map.addControl(new maplibregl.FullscreenControl(), 'top-right');
-}
-if (flags.geolocate !== false) {
-  map.addControl(
-    new maplibregl.GeolocateControl({
-      positionOptions: { enableHighAccuracy: true },
-      trackUserLocation: false
-    }),
-    'top-right'
-  );
-}""",
-        code_size=12,
-    )
-    d.slide(
-        "Init pattern — no panel UI",
-        [
-            "Read flags from config once",
-            "On map 'load', add only enabled controls",
-        ],
-        kicker="app.js",
-        desc="Change true/false in config.js and reload — that is the whole demo.",
-        code="""map.on('load', () => {
-  if (flags.navigation !== false) {
-    map.addControl(new maplibregl.NavigationControl(), 'top-right');
-  }
-  // scale · fullscreen · geolocate · attribution …
+        kicker="Constructor option",
+        code="""const map = new geoboxgl.Map('map', server, userId, {
+  theme: 'dark',
+  controls: [
+    'basemaps',
+    'legend',
+    'zoom_controls',
+    'compass',
+    'scalebar',
+    'minimap'
+  ],
+  settingsControl: false,
+  appearanceControl: false,
 });""",
-        code_size=13,
+        code_size=12,
+    )
+    d.slide(
+        "Hide a control",
+        [
+            "Remove its string from the array in config.js",
+            "Reload the page — Map is constructed with the new list",
+        ],
+        kicker="Edit config",
+        code="""// Example: no minimap, no legend
+controls: [
+  'basemaps',
+  'zoom_controls',
+  'compass',
+  'scalebar'
+],""",
+        code_size=14,
+    )
+    d.slide(
+        "Full app.js pattern",
+        [
+            "Guard SDK load → Server → Map(controls) → openMap",
+        ],
+        kicker="Putting it together",
+        code="""const server = new Geobox.Server({ origin: CFG.origin });
+server.accessToken = CFG.accessToken;
+const map = new geoboxgl.Map('map', server, CFG.userId, {
+  controls: CFG.controls,
+  settingsControl: false,
+  appearanceControl: false,
+});
+await map.openMap(await server.getMap(CFG.mapId));""",
+        code_size=12,
     )
     d.slide(
         "Run the demo",
         [
-            "Serve the folder — do not open index.html as a file:// URL",
+            "Serve the folder — refresh token if the map stays empty",
             "English: index.en.html · فارسی: index.html",
         ],
         kicker="Class lab",
@@ -642,11 +635,11 @@ npx serve .
         code_size=14,
     )
     d.slide(
-        "Bridge to Geobox Inquiry",
+        "Bridge to nearest-assets / Inquiry",
         [
-            "nisoc-minimap adds a NISOC panel + Geobox.Server on top of MapLibre",
-            "Geobox GL wraps MapLibre and adds basemaps, legend, Inquiry tools",
-            "Master this simple map first — then wire Geobox.Server",
+            "Same geobox-gl.js / geobox-gl.css and Map(controls) pattern",
+            "Those demos add a NISOC panel + AOI / executeQuery on top",
+            "Master this shell first — then add operational tools",
         ],
         kicker="Next step",
         size=16,

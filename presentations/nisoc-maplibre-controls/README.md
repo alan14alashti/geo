@@ -1,32 +1,40 @@
-# NISOC MapLibre Controls
+# NISOC Geobox GL Map Controls
 
-Simple full-page **MapLibre GL** map for NISOC training.
+Simple full-page **Geobox GL** map for NISOC training.
 
-No side panel — controls are **hardcoded in `config.js`** and attached when the map initializes.
+Same SDK files as `nisoc-nearest-assets` / `nisoc-minimap`:
+
+- `geobox-gl.js`
+- `geobox-gl.css`
+- CDN `geobox.min.js` (Geobox.Server)
+
+No side panel — controls are **hardcoded in `config.js`** and passed into `geoboxgl.Map` at init.
 
 ## Assets
 
 | File | Role |
 | --- | --- |
-| `maplibre-gl.js` | MapLibre GL JS (vendored) |
-| `maplibre-gl.css` | MapLibre GL styles (vendored) |
+| `geobox-gl.js` / `geobox-gl.css` | Geobox GL map UI (vendored, same as nearest-assets) |
 | `styles.css` | Full-page `#map` |
-| `config.js` | Center, zoom, style URL, which controls to show |
-| `app.js` | Create map + add hardcoded controls |
+| `config.js` | origin, mapId, userId, accessToken, controls[] |
+| `app.js` | Server + Map + openMap |
 | `index.html` | فارسی |
 | `index.en.html` | English |
 
-## Controls (set true/false in config)
+## Controls (edit the array in config)
 
 ```js
-controls: {
-  navigation: true,  // NavigationControl
-  scale: true,       // ScaleControl
-  fullscreen: true,  // FullscreenControl
-  geolocate: true,   // GeolocateControl
-  attribution: true, // AttributionControl
-}
+controls: [
+  "basemaps",
+  "legend",
+  "zoom_controls",
+  "compass",
+  "scalebar",
+  "minimap",
+],
 ```
+
+Remove a name from the array to hide that control.
 
 ## Run
 
@@ -35,15 +43,14 @@ cd presentations/nisoc-maplibre-controls
 npx serve .
 ```
 
-Open `index.en.html` or `index.html`.
-
-Default style: `https://demotiles.maplibre.org/style.json` (no API key).
+Open `index.en.html` or `index.html`.  
+Refresh `accessToken` in `config.js` when it expires.
 
 ## Course deck
 
 | File | Topic |
 | --- | --- |
-| `../NISOC-MapLibre-Controls-EN.pptx` | MapLibre map + controls (NISOC style) |
+| `../NISOC-MapLibre-Controls-EN.pptx` | Geobox GL map + hardcoded controls (NISOC style) |
 
 ```bash
 python3 ../create_nisoc_maplibre_controls_pptx.py

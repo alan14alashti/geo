@@ -1,69 +1,55 @@
 /**
- * NISOC MapLibre controls demo — simple full-page map.
- * Controls are read from config and attached once at init (no panel UI).
+ * NISOC Geobox GL map + controls demo
+ * Full-page map only — same geobox-gl.js / geobox-gl.css as nearest-assets.
+ * Controls come from config.controls and are passed into geoboxgl.Map at init.
  */
 (function () {
-  const CFG = window.MAPLIBRE_CONTROLS_CONFIG || {};
-  const flags = CFG.controls || {};
+  const CFG = window.GEOBOX_MAP_CONTROLS_CONFIG || {};
+  const LANG = document.documentElement.lang === "fa" ? "fa" : "en";
 
-  if (!window.maplibregl?.Map) {
-    console.error("MapLibre GL failed to load (maplibre-gl.js).");
-    return;
+  async function init() {
+    if (!window.Geobox?.Server) {
+      console.error("Geobox JS SDK failed to load (geobox.min.js).");
+      return;
+    }
+    if (!window.geoboxgl?.Map) {
+      console.error("Geobox GL failed to load (geobox-gl.js).");
+      return;
+    }
+    if (!CFG.accessToken || !CFG.mapId) {
+      console.error("Set accessToken and mapId in config.js");
+      return;
+    }
+
+    const server = new Geobox.Server({ origin: CFG.origin || "https://api.geobox.ir" });
+    server.accessToken = CFG.accessToken;
+
+    const map = new geoboxgl.Map("map", server, CFG.userId, {
+      theme: CFG.theme || "dark",
+      lang: LANG,
+      radius: 2,
+      controls: CFG.controls || [
+        "basemaps",
+        "legend",
+        "zoom_controls",
+        "compass",
+        "scalebar",
+        "minimap",
+      ],
+      settingsControl: false,
+      appearanceControl: false,
+    });
+
+    try {
+      const mapObj = await server.getMap(CFG.mapId);
+      await map.openMap(mapObj);
+    } catch (err) {
+      console.error(err);
+      console.error(
+        (err && err.message) || "Failed to open map. Refresh accessToken in config.js if expired."
+      );
+    }
   }
 
-  const map = new maplibregl.Map({
-    container: "map",
-    style: CFG.styleUrl || "https://demotiles.maplibre.org/style.json",
-    center: CFG.center || [48.67, 31.32],
-    zoom: CFG.zoom ?? 7,
-    pitch: CFG.pitch ?? 0,
-    bearing: CFG.bearing ?? 0,
-    attributionControl: false, // add ourselves when flags.attribution is true
-  });
-
-  map.on("load", () => {
-    if (flags.navigation !== false) {
-      map.addControl(
-        new maplibregl.NavigationControl({
-          visualizePitch: true,
-          showCompass: true,
-          showZoom: true,
-        }),
-        "top-right"
-      );
-    }
-
-    if (flags.fullscreen !== false) {
-      map.addControl(new maplibregl.FullscreenControl(), "top-right");
-    }
-
-    if (flags.geolocate !== false) {
-      map.addControl(
-        new maplibregl.GeolocateControl({
-          positionOptions: { enableHighAccuracy: true },
-          trackUserLocation: false,
-          showAccuracyCircle: true,
-        }),
-        "top-right"
-      );
-    }
-
-    if (flags.scale !== false) {
-      map.addControl(
-        new maplibregl.ScaleControl({ maxWidth: 120, unit: "metric" }),
-        "bottom-left"
-      );
-    }
-
-    if (flags.attribution !== false) {
-      map.addControl(
-        new maplibregl.AttributionControl({ compact: true }),
-        "bottom-right"
-      );
-    }
-  });
-
-  map.on("error", (e) => {
-    console.error(e?.error || e);
-  });
+  init();
 })();

@@ -1,50 +1,51 @@
 # Geobox Server JS — get layer, edit & delete features
 
-Materials for the **Geobox API for JavaScript** (`geobox.min.js` / `Geobox.Server`).
+One runnable Node script for the **Geobox Server** feature flow.
 
 Docs: [Geobox API for JavaScript](https://en.geobox.ir/developers/docs-category/geobox-api-for-javascript/)
 
 ## Flow
 
-1. Connect `Geobox.Server` (hardcoded token in the scripts)
-2. **Get** a vector layer by UUID (`getVectorLayer` / `getVector`)
-3. **Edit** a feature (`updateFeatureProps` / `updateFeature`)
-4. **Delete** a feature (`deleteFeature`)
+1. **Get** vector layer by UUID  
+2. **List** features  
+3. **Edit** feature properties  
+4. **Delete** feature  
 
-No upload / publish in this lesson — use a layer that already exists in the portal.
+No upload / publish — use a layer that already exists in the portal.
 
-## Layout
+## Run
+
+```bash
+cd presentations/geobox-server-js
+node index.js
+```
+
+Requires Node 18+ (built-in `fetch`). No npm install.
+
+Edit hardcoded values at the top of `index.js`:
+
+- `ACCESS_TOKEN` — refresh when expired  
+- `LAYER_UUID` — your vector layer uuid from the portal  
+
+## Files
 
 ```
 geobox-server-js/
 ├── README.md
-├── flow/
-│   ├── 01-setup-server.js
-│   ├── 02-get-vector-layer.js
-│   ├── 03-edit-feature.js
-│   ├── 04-delete-feature.js
-│   └── complete-flow.js
+├── index.js                 # runnable: node index.js
 └── (deck) ../Geobox-Server-JS-SDK.pptx
 ```
 
-## Run the complete flow
+## API used (same as geobox.min.js)
 
-Load `geobox.min.js`, then run `flow/complete-flow.js` (replace `LAYER_UUID` and refresh `accessToken` when needed).
+| Step | HTTP |
+|------|------|
+| Get layer | `GET /v1/vectorLayers/{uuid}` |
+| List features | `GET /v1/vectorLayers/{uuid}/features?f=json&out_srid=4326` |
+| Edit props | `PUT /v1/vectorLayers/{uuid}/features/{id}` |
+| Delete | `DELETE /v1/vectorLayers/{uuid}/features/{id}` |
 
-```html
-<script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
-<script src="flow/complete-flow.js"></script>
-```
-
-## Key SDK calls
-
-| Step | API |
-|------|-----|
-| Auth | `new Geobox.Server({ origin })` + `server.accessToken` |
-| Load | `server.getVectorLayer(uuid)` or `server.getVector(uuid)` |
-| List | `vectorLayer.getFeatures({ … })` |
-| Edit | `vectorLayer.updateFeatureProps(id, props)` |
-| Delete | `vectorLayer.deleteFeature(id)` |
+Auth header: `Authorization: Bearer <accessToken>`
 
 ## Generate the PowerPoint
 

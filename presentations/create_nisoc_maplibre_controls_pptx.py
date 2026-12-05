@@ -372,8 +372,8 @@ class ThemeDeck:
         )
         items = [
             (1, "Geobox GL basics", "Same SDK as nearest-assets / minimap"),
-            (2, "Load a map", "Server, Map, openMap"),
-            (3, "Controls", "Hardcoded controls[] at Map init"),
+            (2, "Load a map", "Hardcoded app.js — Server, Map, openMap"),
+            (3, "Controls", "Edit controls[] in app.js"),
         ]
         pos = [(0.7, 2.1), (6.8, 2.1), (3.75, 4.45)]
         for (n, t, b), (x, y) in zip(items, pos):
@@ -400,7 +400,7 @@ class ThemeDeck:
             "",
             "Use geobox-gl.js + geobox-gl.css (same files as nearest-assets)",
             "Geobox.Server + geoboxgl.Map + openMap load a saved portal map",
-            "Pass controls: [...] into the Map constructor — edit the list in config",
+            "Hardcode token, mapId, and controls[] directly in app.js",
             "Demo folder: presentations/nisoc-maplibre-controls/",
             "Next: Inquiry / nearest-assets mini-apps reuse this Map shell",
             "",
@@ -461,9 +461,9 @@ def content_en(d: ThemeDeck):
     d.slide(
         "Simple full-page map",
         [
-            "One full-viewport #map — no side panel",
-            "controls: [...] hardcoded in config.js",
-            "Passed into geoboxgl.Map at construction time",
+            "One full-viewport #map — no side panel, no config.js",
+            "All setup is hardcoded in app.js",
+            "controls: [...] passed into geoboxgl.Map at construction",
         ],
         kicker="UI shell",
         desc="presentations/nisoc-maplibre-controls/ is the smallest Geobox GL starter for class.",
@@ -479,68 +479,41 @@ def content_en(d: ThemeDeck):
     d.slide(
         "HTML shell",
         [
-            "Same script order as nearest-assets",
-            "geobox.min.js → geobox-gl.js → config → app",
+            "geobox.min.js → geobox-gl.js → app.js",
+            "No config.js — values live in app.js",
         ],
         kicker="Markup",
         code="""<link rel="stylesheet" href="geobox-gl.css" />
 <link rel="stylesheet" href="styles.css" />
 <script src="https://api.geobox.ir/libs/geobox-js/geobox.min.js"></script>
 <script src="geobox-gl.js"></script>
-<script src="config.js"></script>
 <div id="map"></div>
 <script src="app.js"></script>""",
-        code_size=12,
+        code_size=13,
     )
     d.slide(
-        "Connect Server + create Map",
+        "Hardcoded setup in app.js",
         [
-            "accessToken authenticates getMap / openMap",
-            "controls array is set on the constructor — not toggled later",
+            "Server + token + Map(controls) + openMap in one short script",
+            "Edit the controls array to show or hide tools",
         ],
-        kicker="geoboxgl.Map",
-        desc="Same pattern as nearest-assets init — without Inquiry UI.",
-        code="""const server = new Geobox.Server({ origin: CFG.origin });
-server.accessToken = CFG.accessToken;
+        kicker="app.js",
+        desc="Same Geobox pattern as nearest-assets — just simpler and fully inline.",
+        code="""const server = new Geobox.Server({ origin: 'https://api.geobox.ir' });
+server.accessToken = '<token>';
 
-const map = new geoboxgl.Map('map', server, CFG.userId, {
+const map = new geoboxgl.Map('map', server, 173, {
   theme: 'dark',
-  lang: 'en',
-  controls: CFG.controls,
-  settingsControl: false,
-  appearanceControl: false,
-});""",
-        code_size=12,
-    )
-    d.slide(
-        "Open a saved portal map",
-        [
-            "Constructor alone is an empty shell",
-            "getMap + openMap paint basemap and published layers",
-        ],
-        kicker="openMap",
-        code="""const mapObj = await server.getMap(CFG.mapId);
-await map.openMap(mapObj);""",
-        code_size=14,
-    )
-    d.slide(
-        "config.js — hardcode which controls show",
-        [
-            "origin · mapId · userId · accessToken",
-            "controls: string names Geobox GL understands",
-        ],
-        kicker="Config",
-        code="""window.GEOBOX_MAP_CONTROLS_CONFIG = {
-  origin: 'https://api.geobox.ir',
-  mapId: '<uuid>',
-  userId: 173,
-  accessToken: '<token>',
   controls: [
     'basemaps', 'legend', 'zoom_controls',
     'compass', 'scalebar', 'minimap'
-  ]
-};""",
-        code_size=12,
+  ],
+  settingsControl: false,
+  appearanceControl: false,
+});
+
+await map.openMap(await server.getMap('<mapId>'));""",
+        code_size=11,
     )
 
     # ---- Part 03 ----
@@ -569,11 +542,11 @@ await map.openMap(mapObj);""",
     d.slide(
         "Pass controls at Map init",
         [
-            "No panel UI — list is fixed until you edit config and reload",
+            "No panel UI — edit the array in app.js and reload",
             "settingsControl / appearanceControl stay false for a clean demo",
         ],
         kicker="Constructor option",
-        code="""const map = new geoboxgl.Map('map', server, userId, {
+        code="""const map = new geoboxgl.Map('map', server, 173, {
   theme: 'dark',
   controls: [
     'basemaps',
@@ -591,10 +564,10 @@ await map.openMap(mapObj);""",
     d.slide(
         "Hide a control",
         [
-            "Remove its string from the array in config.js",
+            "Remove its string from the controls array in app.js",
             "Reload the page — Map is constructed with the new list",
         ],
-        kicker="Edit config",
+        kicker="Edit app.js",
         code="""// Example: no minimap, no legend
 controls: [
   'basemaps',
@@ -603,22 +576,6 @@ controls: [
   'scalebar'
 ],""",
         code_size=14,
-    )
-    d.slide(
-        "Full app.js pattern",
-        [
-            "Guard SDK load → Server → Map(controls) → openMap",
-        ],
-        kicker="Putting it together",
-        code="""const server = new Geobox.Server({ origin: CFG.origin });
-server.accessToken = CFG.accessToken;
-const map = new geoboxgl.Map('map', server, CFG.userId, {
-  controls: CFG.controls,
-  settingsControl: false,
-  appearanceControl: false,
-});
-await map.openMap(await server.getMap(CFG.mapId));""",
-        code_size=12,
     )
     d.slide(
         "Run the demo",

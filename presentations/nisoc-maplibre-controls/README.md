@@ -1,27 +1,24 @@
 # NISOC Geobox GL Map Controls
 
-Simple full-page **Geobox GL** map for NISOC training.
+Simple full-page Geobox GL map. No `config.js` — everything is hardcoded in `app.js`.
 
-Same SDK files as `nisoc-nearest-assets` / `nisoc-minimap`:
+Same SDK files as `nisoc-nearest-assets`:
 
-- `geobox-gl.js`
-- `geobox-gl.css`
-- CDN `geobox.min.js` (Geobox.Server)
+- `geobox-gl.js` / `geobox-gl.css`
+- CDN `geobox.min.js`
 
-No side panel — controls are **hardcoded in `config.js`** and passed into `geoboxgl.Map` at init.
-
-## Assets
+## Files
 
 | File | Role |
 | --- | --- |
-| `geobox-gl.js` / `geobox-gl.css` | Geobox GL map UI (vendored, same as nearest-assets) |
-| `styles.css` | Full-page `#map` |
-| `config.js` | origin, mapId, userId, accessToken, controls[] |
-| `app.js` | Server + Map + openMap |
-| `index.html` | فارسی |
-| `index.en.html` | English |
+| `index.en.html` / `index.html` | Page shell + `#map` |
+| `app.js` | Server, Map, controls, openMap (all hardcoded) |
+| `geobox-gl.js` / `geobox-gl.css` | Geobox GL SDK |
+| `styles.css` | Full-page map |
 
-## Controls (edit the array in config)
+## Edit controls
+
+In `app.js`, change the `controls` array:
 
 ```js
 controls: [
@@ -34,7 +31,7 @@ controls: [
 ],
 ```
 
-Remove a name from the array to hide that control.
+Refresh `accessToken` in `app.js` when it expires.
 
 ## Run
 
@@ -43,14 +40,9 @@ cd presentations/nisoc-maplibre-controls
 npx serve .
 ```
 
-Open `index.en.html` or `index.html`.  
-Refresh `accessToken` in `config.js` when it expires.
+## Deck
 
-## Course deck
-
-| File | Topic |
-| --- | --- |
-| `../NISOC-MapLibre-Controls-EN.pptx` | Geobox GL map + hardcoded controls (NISOC style) |
+`../NISOC-MapLibre-Controls-EN.pptx` — regenerate with:
 
 ```bash
 python3 ../create_nisoc_maplibre_controls_pptx.py

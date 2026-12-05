@@ -292,7 +292,7 @@ class ThemeDeck:
         p3.space_before = Pt(14)
         run(
             p3,
-            "Load a browser map and practice Navigation, Scale, Fullscreen, Geolocate",
+            "A simple full-page map with hardcoded MapLibre controls at init",
             size=16,
             color=RGBColor(0xB5, 0xC5, 0xD4),
             font=self.font,
@@ -302,7 +302,7 @@ class ThemeDeck:
         self._align(p)
         run(
             p,
-            "maplibre-gl.css  →  maplibre-gl.js  →  Map  →  addControl",
+            "maplibre-gl.css  →  maplibre-gl.js  →  Map  →  hardcoded addControl",
             size=13,
             color=GOLD_SOFT,
             font=FONT_CODE,
@@ -399,9 +399,9 @@ class ThemeDeck:
             "",
             "maplibre-gl.css + maplibre-gl.js are enough to draw a map",
             "new maplibregl.Map({ container, style, center, zoom })",
-            "map.addControl(...) attaches Navigation, Scale, Fullscreen, Geolocate",
+            "Hardcode true/false in config — addControl only for enabled controls",
             "Demo folder: presentations/nisoc-maplibre-controls/",
-            "Next: Geobox GL Inquiry mini-apps reuse the same panel + #map layout",
+            "Next: Geobox GL Inquiry mini-apps (panel + map + server)",
             "",
             "Questions?",
         ):
@@ -458,14 +458,14 @@ def content_en(d: ThemeDeck):
         desc="Vendored next to index.html — same idea as geobox-gl.js in nisoc-minimap.",
     )
     d.slide(
-        "Same layout as Inquiry",
+        "Simple full-page map",
         [
-            "Left (or right in RTL): NISOC side panel",
-            "Right: full-height #map host",
-            "This lesson: load map + toggle controls only",
+            "One full-viewport #map — no side panel",
+            "Controls are hardcoded in config.js (true / false)",
+            "app.js adds only the enabled controls at init",
         ],
         kicker="UI shell",
-        desc="presentations/nisoc-maplibre-controls/ mirrors nisoc-minimap chrome without Inquiry logic.",
+        desc="presentations/nisoc-maplibre-controls/ is the smallest MapLibre starter for class.",
         size=16,
     )
 
@@ -478,7 +478,7 @@ def content_en(d: ThemeDeck):
     d.slide(
         "HTML shell",
         [
-            "CSS for MapLibre + NISOC panel styles",
+            "MapLibre CSS + full-page styles",
             "Scripts: maplibre-gl.js → config.js → app.js",
         ],
         kicker="Markup",
@@ -486,12 +486,9 @@ def content_en(d: ThemeDeck):
 <link rel="stylesheet" href="styles.css" />
 <script src="maplibre-gl.js"></script>
 <script src="config.js"></script>
-<div id="app">
-  <aside id="panel">…</aside>
-  <div id="map"></div>
-</div>
+<div id="map"></div>
 <script src="app.js"></script>""",
-        code_size=12,
+        code_size=13,
     )
     d.slide(
         "Create the map",
@@ -512,9 +509,10 @@ def content_en(d: ThemeDeck):
         code_size=13,
     )
     d.slide(
-        "config.js — edit without touching app logic",
+        "config.js — hardcode which controls show",
         [
-            "styleUrl · center · zoom · default control flags",
+            "styleUrl · center · zoom",
+            "controls.* true = add at init · false = skip",
         ],
         kicker="Config",
         code="""window.MAPLIBRE_CONTROLS_CONFIG = {
@@ -536,7 +534,7 @@ def content_en(d: ThemeDeck):
     d.section(
         "03",
         "Controls",
-        "Attach MapLibre controls with map.addControl — then toggle from the panel.",
+        "On map load, addControl only for flags set true in config.",
     )
     d.cards2(
         "Controls in this demo",
@@ -550,10 +548,10 @@ def content_en(d: ThemeDeck):
         [
             "ScaleControl — metric bar",
             "AttributionControl — data credits",
-            "Panel checkboxes call addControl / removeControl",
+            "Set false in config to hide any of these",
         ],
         kicker="map.addControl",
-        desc="One control class per job — keep the toolbar small for training.",
+        desc="One control class per job — enable or disable in config before class.",
     )
     d.slide(
         "NavigationControl",
@@ -562,15 +560,17 @@ def content_en(d: ThemeDeck):
             "Compass resets bearing; pitch visualization optional",
         ],
         kicker="Zoom & compass",
-        code="""map.addControl(
-  new maplibregl.NavigationControl({
-    visualizePitch: true,
-    showCompass: true,
-    showZoom: true
-  }),
-  'top-right'
-);""",
-        code_size=13,
+        code="""if (flags.navigation !== false) {
+  map.addControl(
+    new maplibregl.NavigationControl({
+      visualizePitch: true,
+      showCompass: true,
+      showZoom: true
+    }),
+    'top-right'
+  );
+}""",
+        code_size=12,
     )
     d.slide(
         "ScaleControl",
@@ -579,14 +579,16 @@ def content_en(d: ThemeDeck):
             "Use metric for NISOC field work",
         ],
         kicker="Scale bar",
-        code="""map.addControl(
-  new maplibregl.ScaleControl({
-    maxWidth: 120,
-    unit: 'metric'
-  }),
-  'bottom-left'
-);""",
-        code_size=14,
+        code="""if (flags.scale !== false) {
+  map.addControl(
+    new maplibregl.ScaleControl({
+      maxWidth: 120,
+      unit: 'metric'
+    }),
+    'bottom-left'
+  );
+}""",
+        code_size=13,
     )
     d.slide(
         "Fullscreen + Geolocate",
@@ -595,32 +597,34 @@ def content_en(d: ThemeDeck):
             "Geolocate uses the browser location API (HTTPS / permission)",
         ],
         kicker="More controls",
-        code="""map.addControl(new maplibregl.FullscreenControl(), 'top-right');
-
-map.addControl(
-  new maplibregl.GeolocateControl({
-    positionOptions: { enableHighAccuracy: true },
-    trackUserLocation: false
-  }),
-  'top-right'
-);""",
+        code="""if (flags.fullscreen !== false) {
+  map.addControl(new maplibregl.FullscreenControl(), 'top-right');
+}
+if (flags.geolocate !== false) {
+  map.addControl(
+    new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: false
+    }),
+    'top-right'
+  );
+}""",
         code_size=12,
     )
     d.slide(
-        "Apply from the side panel",
+        "Init pattern — no panel UI",
         [
-            "Checkboxes mirror config.controls",
-            "Apply removes old controls, then adds the checked set",
+            "Read flags from config once",
+            "On map 'load', add only enabled controls",
         ],
-        kicker="Demo UX",
-        desc="Trainees see controls appear and disappear without reloading the page.",
-        code="""function addControls(flags) {
-  removeAllControls();
-  if (flags.navigation) {
+        kicker="app.js",
+        desc="Change true/false in config.js and reload — that is the whole demo.",
+        code="""map.on('load', () => {
+  if (flags.navigation !== false) {
     map.addControl(new maplibregl.NavigationControl(), 'top-right');
   }
-  // … scale, fullscreen, geolocate, attribution
-}""",
+  // scale · fullscreen · geolocate · attribution …
+});""",
         code_size=13,
     )
     d.slide(
@@ -640,9 +644,9 @@ npx serve .
     d.slide(
         "Bridge to Geobox Inquiry",
         [
-            "Same panel + #map layout in nisoc-minimap",
+            "nisoc-minimap adds a NISOC panel + Geobox.Server on top of MapLibre",
             "Geobox GL wraps MapLibre and adds basemaps, legend, Inquiry tools",
-            "Master MapLibre controls first — then wire Geobox.Server",
+            "Master this simple map first — then wire Geobox.Server",
         ],
         kicker="Next step",
         size=16,

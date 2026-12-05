@@ -10,57 +10,7 @@
   <script src="config.js"></script>
 </head>
 <body>
-  <div id="app">
-    <aside id="panel">
-      <header class="panel-head">
-        <div class="brand-row">
-          <div class="brand-mark" aria-hidden="true">N</div>
-          <div>
-            <p class="eyebrow">شرکت ملی مناطق نفت‌خیز جنوب</p>
-            <h1>نقشه MapLibre</h1>
-          </div>
-        </div>
-        <p class="subtitle">
-          یک نقشه MapLibre GL را بارگذاری کنید و کنترل‌های استاندارد را روشن یا خاموش کنید.
-          بدون منطق استعلام — فقط پوسته نقشه و کنترل‌ها.
-        </p>
-        <p class="lang-switch"><a class="linkish" href="index.en.html">English</a></p>
-      </header>
-
-      <section class="story-card">
-        <p class="story-kicker">هدف درس</p>
-        <p class="story-text">
-          کارآموز NISOC نقشه مرورگر را روی منطقه نفتی جنوب باز می‌کند و با کنترل‌های
-          ناوبری، مقیاس، تمام‌صفحه و موقعیت تمرین می‌کند؛ سپس به مینی‌اپ‌های استعلام Geobox می‌رود.
-        </p>
-      </section>
-
-      <section class="block">
-        <label>کنترل‌های MapLibre</label>
-        <div id="control-list" class="control-list"></div>
-      </section>
-
-      <button type="button" class="btn primary" id="btn-apply-controls">اعمال کنترل‌ها</button>
-      <button type="button" class="btn ghost" id="btn-reset-view">بازگشت به نمای اولیه</button>
-
-      <section class="block">
-        <label>دوربین زنده</label>
-        <div class="kv">
-          <div>زوم: <span id="zoom-readout">—</span></div>
-          <div>مرکز (طول، عرض): <span id="center-readout">—</span></div>
-        </div>
-      </section>
-
-      <p id="status" class="status" aria-live="polite">در حال بارگذاری MapLibre…</p>
-
-      <footer class="panel-foot">
-        NISOC · دمو کنترل‌های MapLibre GL · maplibre-gl.js / maplibre-gl.css
-      </footer>
-    </aside>
-
-    <div id="map"></div>
-  </div>
-
+  <div id="map"></div>
   <script src="app.js"></script>
 </body>
 </html>

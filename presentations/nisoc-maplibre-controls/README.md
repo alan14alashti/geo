@@ -1,8 +1,8 @@
 # NISOC MapLibre Controls
 
-Minimal map shell for **National Iranian South Oil Company (NISOC)** training.
+Simple full-page **MapLibre GL** map for NISOC training.
 
-Same panel + `#map` layout as `nisoc-minimap`, but **only** loads MapLibre GL and shows standard controls — no Geobox Server, no Inquiry.
+No side panel — controls are **hardcoded in `config.js`** and attached when the map initializes.
 
 ## Assets
 
@@ -10,21 +10,23 @@ Same panel + `#map` layout as `nisoc-minimap`, but **only** loads MapLibre GL an
 | --- | --- |
 | `maplibre-gl.js` | MapLibre GL JS (vendored) |
 | `maplibre-gl.css` | MapLibre GL styles (vendored) |
-| `styles.css` | NISOC panel chrome |
-| `config.js` | Center, zoom, style URL, default controls |
-| `app.js` | Create map + attach controls |
-| `index.html` | فارسی RTL |
-| `index.en.html` | English LTR |
+| `styles.css` | Full-page `#map` |
+| `config.js` | Center, zoom, style URL, which controls to show |
+| `app.js` | Create map + add hardcoded controls |
+| `index.html` | فارسی |
+| `index.en.html` | English |
 
-## Controls covered
+## Controls (set true/false in config)
 
-- `NavigationControl` — zoom + compass  
-- `ScaleControl` — metric scale bar  
-- `FullscreenControl`  
-- `GeolocateControl`  
-- `AttributionControl`  
-
-Toggle them in the side panel, then click **Apply controls**.
+```js
+controls: {
+  navigation: true,  // NavigationControl
+  scale: true,       // ScaleControl
+  fullscreen: true,  // FullscreenControl
+  geolocate: true,   // GeolocateControl
+  attribution: true, // AttributionControl
+}
+```
 
 ## Run
 
@@ -33,18 +35,15 @@ cd presentations/nisoc-maplibre-controls
 npx serve .
 ```
 
-Open `http://localhost:3000/index.en.html` (or `index.html` for Persian).
+Open `index.en.html` or `index.html`.
 
-Default style: `https://demotiles.maplibre.org/style.json` (no API key).  
-Edit `config.js` to point at MapTiler / Geobox / other style JSON when needed.
+Default style: `https://demotiles.maplibre.org/style.json` (no API key).
 
 ## Course deck
 
 | File | Topic |
 | --- | --- |
 | `../NISOC-MapLibre-Controls-EN.pptx` | MapLibre map + controls (NISOC style) |
-
-Regenerate:
 
 ```bash
 python3 ../create_nisoc_maplibre_controls_pptx.py

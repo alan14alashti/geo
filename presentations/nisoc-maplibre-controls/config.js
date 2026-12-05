@@ -1,6 +1,6 @@
 /**
- * MapLibre map demo — center on southern Iran oil region.
- * No Geobox token required for this controls-only lesson.
+ * MapLibre map demo — southern Iran oil region.
+ * Controls are hardcoded here; they attach once when the map initializes.
  */
 window.MAPLIBRE_CONTROLS_CONFIG = {
   // Public demo style (no API key). Swap for MapTiler / Geobox style when needed.
@@ -10,9 +10,9 @@ window.MAPLIBRE_CONTROLS_CONFIG = {
   zoom: 7,
   pitch: 0,
   bearing: 0,
-  // Which MapLibre controls to attach (toggled from the side panel too)
+  // Hardcoded: true = show on init, false = do not add
   controls: {
-    navigation: true, // zoom + compass (NavigationControl)
+    navigation: true, // NavigationControl — zoom + compass
     scale: true, // ScaleControl
     fullscreen: true, // FullscreenControl
     geolocate: true, // GeolocateControl
